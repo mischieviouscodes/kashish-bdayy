@@ -1,0 +1,4149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 20th Birthday, Kashish! 🐼🌿</title>
+
+  <!-- =========================================================
+       GOOGLE FONTS: Homemade Apple, Dancing Script, Caveat, Plus Jakarta Sans
+       ========================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Homemade+Apple&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* =========================================================
+       1. VINTAGE SCRAPBOOK THEME PALETTE & VARIABLES
+       ========================================================= */
+    :root {
+      --parchment: #F4EFE6;
+      --parchment-light: #FAF6EE;
+      --parchment-aged: #EAE1D2;
+      --dusty-rose: #D8A7A7;
+      --dusty-rose-deep: #B97E7E;
+      --sage: #9EA898;
+      --sage-deep: #7A8674;
+      --peach: #E6B89C;
+      --peach-soft: rgba(230, 184, 156, 0.38);
+      --ink: #2B2B2B;
+      --ink-soft: #524C48;
+      --paper-card: rgba(250, 246, 238, 0.9);
+      --paper-border: rgba(43, 43, 43, 0.14);
+      --shadow-paper: 0 18px 40px rgba(68, 54, 41, 0.12), 0 4px 12px rgba(43, 43, 43, 0.06);
+      --shadow-polaroid: 0 16px 34px rgba(58, 46, 36, 0.16), 0 3px 10px rgba(43, 43, 43, 0.08);
+
+      --font-script-hero: 'Homemade Apple', 'Dancing Script', cursive;
+      --font-script: 'Dancing Script', 'Caveat', cursive;
+      --font-hand: 'Caveat', cursive;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* =========================================================
+       2. RESET, PARCHMENT PAPER TEXTURE & SCRAPBOOK DECOR
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(circle at 16% 18%, rgba(230, 184, 156, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 84% 34%, rgba(216, 167, 167, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 22% 78%, rgba(158, 168, 152, 0.22) 0%, transparent 46%),
+        linear-gradient(180deg, #F7F2EA 0%, #F4EFE6 48%, #EFE7D9 100%);
+      color: var(--ink);
+      line-height: 1.68;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle organic parchment paper grain & vintage wear */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.37  0 0 0 0 0.28  0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+    }
+
+    /* Soft aged paper vignette around viewport edges */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 110px rgba(132, 107, 82, 0.16);
+    }
+
+    /* Fixed Scrapbook Edge Cutouts (China Plates & Pressed Florals) */
+    .scrapbook-edges {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .china-plate {
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      opacity: 0.72;
+      filter: drop-shadow(0 12px 24px rgba(70, 56, 42, 0.12));
+    }
+
+    .china-plate-left {
+      top: 14%;
+      left: -148px;
+      transform: rotate(-16deg);
+    }
+
+    .china-plate-right {
+      bottom: 10%;
+      right: -148px;
+      transform: rotate(22deg);
+    }
+
+    .pressed-edge-flower {
+      position: absolute;
+      opacity: 0.85;
+      filter: drop-shadow(0 5px 10px rgba(68, 54, 41, 0.12));
+      animation: floatBotanical 6.5s ease-in-out infinite alternate;
+    }
+
+    .pressed-edge-tr {
+      top: 90px;
+      right: 18px;
+      width: 118px;
+    }
+
+    .pressed-edge-bl {
+      bottom: 40px;
+      left: 16px;
+      width: 128px;
+      animation-delay: -3.2s;
+    }
+
+    @keyframes floatBotanical {
+      0% { transform: translateY(0) rotate(-3deg); }
+      100% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    /* Interactive Canvas Particles (Petals, Sparkles, Ink Panda Paws) */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    main, header, footer {
+      position: relative;
+      z-index: 3;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 5.2rem 0;
+      position: relative;
+    }
+
+    /* Torn Sage-Green Masking Tape Utility */
+    .washi-tape {
+      position: absolute;
+      width: 96px;
+      height: 26px;
+      background: linear-gradient(180deg, rgba(158, 168, 152, 0.82), rgba(145, 156, 138, 0.74));
+      box-shadow: 0 3px 8px rgba(43, 43, 43, 0.12);
+      clip-path: polygon(
+        4% 0%, 96% 2%, 99% 22%, 95% 46%, 100% 72%, 96% 98%,
+        3% 97%, 0% 74%, 5% 49%, 1% 24%
+      );
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .washi-tape::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 6px,
+        rgba(255, 255, 255, 0.14) 6px,
+        rgba(255, 255, 255, 0.14) 7px
+      );
+    }
+
+    /* Section Headings in Delicate Handwritten Script */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.95rem;
+      border-radius: 4px;
+      border: 1.5px dashed rgba(43, 43, 43, 0.32);
+      background: rgba(250, 246, 238, 0.85);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+      transform: rotate(-1.2deg);
+    }
+
+    .section-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.55rem, 5.2vw, 3.7rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-title .script-accent {
+      color: var(--dusty-rose-deep);
+    }
+
+    .section-subtitle {
+      max-width: 580px;
+      margin-inline: auto;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+
+    /* Vintage Scrapbook Paper Card Utility */
+    .paper-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 1.5px solid var(--paper-border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       3. OPENING PANDA INTRO OVERLAY (TILTED VINTAGE POLAROID)
+       ========================================================= */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(230, 184, 156, 0.34) 0%, transparent 62%),
+        linear-gradient(180deg, rgba(247, 242, 234, 0.97) 0%, rgba(244, 239, 230, 0.98) 100%);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    .intro-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-polaroid-wrap {
+      position: relative;
+      width: min(500px, 100%);
+      transform: rotate(-1.8deg);
+      transition: transform 0.4s ease;
+    }
+
+    .intro-polaroid-wrap:hover {
+      transform: rotate(-0.6deg);
+    }
+
+    .intro-polaroid {
+      position: relative;
+      background: #FFFCF7;
+      padding: 1.1rem 1.1rem 1.4rem;
+      border-radius: 8px;
+      border: 1px solid rgba(43, 43, 43, 0.14);
+      box-shadow: 0 28px 65px rgba(58, 45, 32, 0.24);
+      text-align: center;
+    }
+
+    .intro-tape-tl {
+      top: -13px;
+      left: 24px;
+      transform: rotate(-18deg);
+    }
+
+    .intro-tape-tr {
+      top: -13px;
+      right: 24px;
+      transform: rotate(16deg);
+    }
+
+    .intro-flower-decor {
+      position: absolute;
+      bottom: -24px;
+      right: -18px;
+      width: 96px;
+      pointer-events: none;
+      animation: floatBotanical 5s ease-in-out infinite alternate;
+    }
+
+    .intro-video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #E8DEC8;
+      border: 1px solid rgba(43, 43, 43, 0.12);
+    }
+
+    #panda-intro-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .intro-video-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(250, 246, 238, 0.85);
+      border: 1px solid rgba(43, 43, 43, 0.16);
+      font-family: var(--font-hand);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .intro-caption {
+      margin-top: 0.9rem;
+      font-family: var(--font-hand);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .intro-controls {
+      margin-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .intro-play-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .intro-btn-small {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(43, 43, 43, 0.24);
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .intro-btn-small:hover {
+      background: var(--sage);
+      color: #FFFCF7;
+      border-color: var(--sage-deep);
+    }
+
+    .intro-progress-track {
+      width: 82px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(43, 43, 43, 0.12);
+      overflow: hidden;
+    }
+
+    .intro-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage-deep);
+      transition: width 0.1s linear;
+    }
+
+    .intro-skip-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--dusty-rose);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.22rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 43, 43, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .intro-skip-btn:hover {
+      background: var(--peach);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       4. HANDWRITTEN SCRAPBOOK NAVIGATION & AUDIO RIBBON
+       ========================================================= */
+    .scrapbook-nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 1rem;
+      border-radius: 8px;
+      background: rgba(250, 246, 238, 0.9);
+      border: 1px solid rgba(43, 43, 43, 0.15);
+      box-shadow: 0 8px 22px rgba(58, 45, 32, 0.11);
+      backdrop-filter: blur(10px);
+    }
+
+    .scrapbook-nav::before,
+    .scrapbook-nav::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 34px;
+      height: 14px;
+      background: rgba(158, 168, 152, 0.78);
+      clip-path: polygon(6% 0%, 94% 4%, 100% 50%, 95% 96%, 4% 94%, 0% 45%);
+    }
+    .scrapbook-nav::before { left: 10px; transform: rotate(-14deg); }
+    .scrapbook-nav::after { right: 10px; transform: rotate(14deg); }
+
+    .scrapbook-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.32rem;
+      font-weight: 700;
+      padding: 0.18rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .scrapbook-nav a:hover,
+    .scrapbook-nav a:focus-visible {
+      background: rgba(216, 167, 167, 0.38);
+      transform: translateY(-1px) rotate(-2deg);
+      outline: none;
+    }
+
+    /* Floating Music Toggle (Top-Right) */
+    .audio-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(250, 246, 238, 0.92);
+      border: 1.5px solid rgba(43, 43, 43, 0.24);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(58, 45, 32, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .audio-toggle:hover {
+      transform: translateY(-2px);
+    }
+
+    .audio-toggle.is-playing {
+      background: var(--sage);
+      color: #FFFCF7;
+      border-color: var(--sage-deep);
+    }
+
+    .sound-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .sound-bars span {
+      display: block;
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .audio-toggle.is-playing .sound-bars span:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite alternate; }
+    .audio-toggle.is-playing .sound-bars span:nth-child(2) { animation: eqBounce 0.55s ease-in-out 0.15s infinite alternate; }
+    .audio-toggle.is-playing .sound-bars span:nth-child(3) { animation: eqBounce 0.72s ease-in-out 0.3s infinite alternate; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 13px; }
+    }
+
+    /* =========================================================
+       5. HERO SECTION (FLOWING SCRIPT + PEEKING VINTAGE PANDA)
+       ========================================================= */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 1rem 3rem;
+      position: relative;
+    }
+
+    /* Large flowing handwritten "Happy Birthday" header at the top */
+    .hero-top-script {
+      text-align: center;
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 4;
+    }
+
+    .hero-cursive-main {
+      font-family: var(--font-script-hero);
+      font-size: clamp(2.55rem, 6.2vw, 4.35rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-cursive-sub {
+      font-family: var(--font-hand);
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      font-weight: 700;
+      color: var(--dusty-rose-deep);
+      margin-top: -0.25rem;
+    }
+
+    .hero-stage {
+      position: relative;
+      width: min(730px, 100%);
+      margin-top: 6.4rem; /* Room for peeking panda above scrapbook sheet */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Peeking Vintage Panda Mascot */
+    .hero-panda-wrap {
+      position: absolute;
+      top: -134px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 224px;
+      height: 156px;
+      cursor: pointer;
+      z-index: 3;
+      animation: pandaPeekFloat 4.2s ease-in-out infinite;
+    }
+
+    .hero-panda-wrap:hover {
+      animation-play-state: paused;
+      transform: translateX(-50%) translateY(-6px) rotate(-2deg);
+    }
+
+    .hero-panda-wrap.is-booped {
+      animation: pandaBoop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes pandaPeekFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0px); }
+      50% { transform: translateX(-50%) translateY(-7px); }
+    }
+
+    @keyframes pandaBoop {
+      0% { transform: translateX(-50%) scale(1); }
+      35% { transform: translateX(-50%) scale(1.08) rotate(-4deg); }
+      70% { transform: translateX(-50%) scale(0.97) rotate(3deg); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    .hero-panda-paws {
+      position: absolute;
+      top: -21px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 224px;
+      height: 44px;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 8;
+      width: 100%;
+      padding: 2.75rem 2.2rem 2.4rem;
+      text-align: center;
+      background: #FAF6EE;
+      border: 1.5px solid rgba(43, 43, 43, 0.16);
+      border-radius: 14px;
+      box-shadow: var(--shadow-paper);
+      transform: rotate(0.4deg);
+    }
+
+    .hero-tape-left {
+      top: -12px;
+      left: 28px;
+      transform: rotate(-16deg);
+    }
+
+    .hero-tape-right {
+      top: -12px;
+      right: 28px;
+      transform: rotate(15deg);
+    }
+
+    /* Pressed Wildflower on Hero Corner */
+    .hero-flower-pin {
+      position: absolute;
+      bottom: -24px;
+      left: -20px;
+      width: 92px;
+      pointer-events: none;
+      animation: floatBotanical 5.8s ease-in-out infinite alternate;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 1rem;
+      border-radius: 4px;
+      background: rgba(216, 167, 167, 0.28);
+      border: 1px dashed rgba(43, 43, 43, 0.28);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: 1.18rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-card-name {
+      font-family: var(--font-script);
+      font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.12;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card-name span {
+      color: var(--dusty-rose-deep);
+    }
+
+    .hero-subtitle {
+      max-width: 530px;
+      margin: 0 auto 1.75rem;
+      font-size: 0.99rem;
+      color: var(--ink-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .btn-launch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.88rem 1.9rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--peach) 100%);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 1.38rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(82, 62, 46, 0.16);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-launch:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      box-shadow: 0 14px 28px rgba(82, 62, 46, 0.22);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.75rem 1.3rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(43, 43, 43, 0.25);
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: 1.18rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(158, 168, 152, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll-cue {
+      margin-top: 2.1rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      color: var(--ink-soft);
+      font-family: var(--font-hand);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+      animation: bounceCue 2.1s ease-in-out infinite;
+    }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* =========================================================
+       6. SECTION 2: SCRAPBOOK LETTER & 3D POSTCARD FLIP CARDS
+       ========================================================= */
+    .letter-wrapper {
+      position: relative;
+      max-width: 800px;
+      margin: 2rem auto 4.2rem;
+    }
+
+    .letter-card {
+      position: relative;
+      z-index: 2;
+      padding: 2.8rem 2.5rem 2.5rem;
+      background-color: #FAF6EE;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent,
+        transparent 31px,
+        rgba(158, 168, 152, 0.16) 31px,
+        rgba(158, 168, 152, 0.16) 32px
+      );
+      border: 1.5px solid rgba(43, 43, 43, 0.16);
+      border-radius: 12px;
+      box-shadow: var(--shadow-paper);
+      transform: rotate(-0.45deg);
+    }
+
+    .letter-tape-tl {
+      top: -12px;
+      left: 34px;
+      transform: rotate(-18deg);
+    }
+
+    .letter-tape-tr {
+      top: -12px;
+      right: 34px;
+      transform: rotate(16deg);
+    }
+
+    .letter-flower-right {
+      position: absolute;
+      top: -28px;
+      right: -24px;
+      width: 108px;
+      z-index: 9;
+      pointer-events: none;
+      animation: floatBotanical 6s ease-in-out infinite alternate;
+    }
+
+    /* Dusty Rose Wax Seal */
+    .wax-seal {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 32%, #E3B8B8 0%, #C68A8A 65%, #A56A6A 100%);
+      border: 2px solid rgba(43, 43, 43, 0.22);
+      box-shadow: 0 6px 14px rgba(130, 74, 74, 0.28), inset 0 2px 5px rgba(255, 255, 255, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-script);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #FAF6EE;
+      transform: rotate(-8deg);
+    }
+
+    .letter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1.5px dashed rgba(43, 43, 43, 0.2);
+    }
+
+    .letter-heading {
+      font-family: var(--font-script);
+      font-size: 2.2rem;
+      color: var(--ink);
+    }
+
+    .letter-stamp {
+      font-family: var(--font-hand);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 0.22rem 0.8rem;
+      border-radius: 4px;
+      border: 1.5px dashed rgba(43, 43, 43, 0.28);
+      background: rgba(230, 184, 156, 0.28);
+    }
+
+    .letter-body p {
+      font-size: 1.01rem;
+      color: var(--ink);
+      margin-bottom: 1.1rem;
+    }
+
+    .letter-body p strong {
+      color: #8F4F4F;
+    }
+
+    .letter-signoff {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .letter-signature {
+      font-family: var(--font-hand);
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .letter-signature span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 0.2rem;
+    }
+
+    /* 3D Vintage Keepsake Flip Cards */
+    .flip-section-label {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .flip-section-label h3 {
+      font-family: var(--font-script);
+      font-size: 2.3rem;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+
+    .flip-section-label p {
+      font-family: var(--font-hand);
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    .flip-card {
+      perspective: 1200px;
+      min-height: 315px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 315px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped .flip-card-inner,
+    .flip-card:focus-visible .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 1.55rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .flip-front {
+      background: #FAF6EE;
+      border: 1.5px solid rgba(43, 43, 43, 0.16);
+      box-shadow: var(--shadow-paper);
+    }
+
+    .flip-front::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 20px;
+      background: rgba(158, 168, 152, 0.78);
+      clip-path: polygon(5% 0%, 95% 4%, 100% 52%, 94% 96%, 3% 94%, 0% 45%);
+    }
+
+    .flip-card:hover .flip-front {
+      border-color: rgba(43, 43, 43, 0.35);
+    }
+
+    .flip-card-tag {
+      font-family: var(--font-hand);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(230, 184, 156, 0.34);
+      border: 1px dashed rgba(43, 43, 43, 0.2);
+      padding: 0.16rem 0.68rem;
+      border-radius: 4px;
+    }
+
+    .flip-art {
+      width: 92px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-front h4 {
+      font-family: var(--font-script);
+      font-size: 1.65rem;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .flip-hint {
+      font-family: var(--font-hand);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #EAE1D2 0%, #F4EFE6 100%);
+      color: var(--ink);
+      border: 1.5px solid rgba(43, 43, 43, 0.24);
+      box-shadow: var(--shadow-paper);
+      justify-content: center;
+      gap: 0.7rem;
+    }
+
+    .flip-back h4 {
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: #8F4F4F;
+    }
+
+    .flip-back p {
+      font-size: 0.89rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .flip-back .flip-back-footer {
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+    }
+
+    /* =========================================================
+       7. SECTION 3: VINTAGE POLAROID GALLERY & LIGHTBOX
+       ========================================================= */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
+      padding: 0.8rem 0.25rem;
+      align-items: start;
+    }
+
+    .polaroid-card {
+      --tilt: -2deg;
+      --hover-tilt: 1.4deg;
+      position: relative;
+      background: #FFFCF7;
+      padding: 0.85rem 0.85rem 1.35rem;
+      border-radius: 6px;
+      border: 1px solid rgba(43, 43, 43, 0.14);
+      box-shadow: var(--shadow-polaroid);
+      transform: rotate(var(--tilt));
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .polaroid-card:nth-child(1) { --tilt: -2.6deg; --hover-tilt: 1.2deg; }
+    .polaroid-card:nth-child(2) { --tilt: 2.2deg; --hover-tilt: -1.4deg; margin-top: 14px; }
+    .polaroid-card:nth-child(3) { --tilt: -1.8deg; --hover-tilt: 1.6deg; }
+    .polaroid-card:nth-child(4) { --tilt: 2.6deg; --hover-tilt: -1.2deg; margin-top: 14px; }
+
+    /* Torn sage-green masking tape on Polaroid corners */
+    .polaroid-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 80px;
+      height: 22px;
+      background: rgba(158, 168, 152, 0.82);
+      box-shadow: 0 2px 6px rgba(43, 43, 43, 0.12);
+      clip-path: polygon(4% 0%, 96% 3%, 100% 45%, 95% 97%, 3% 96%, 0% 50%);
+      pointer-events: none;
+    }
+
+    .polaroid-card:nth-child(even) .polaroid-tape {
+      transform: translateX(-50%) rotate(4deg);
+    }
+
+    .polaroid-card:hover,
+    .polaroid-card:focus-visible {
+      transform: rotate(var(--hover-tilt)) translateY(-10px) scale(1.03);
+      box-shadow: 0 24px 46px rgba(58, 45, 32, 0.22), 0 0 0 3px rgba(216, 167, 167, 0.45);
+      z-index: 6;
+      outline: none;
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--parchment-aged);
+      position: relative;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.08) contrast(1.02) saturate(0.95);
+      transition: transform 0.45s ease, filter 0.35s ease;
+    }
+
+    .polaroid-card:hover .polaroid-frame img {
+      transform: scale(1.04);
+      filter: sepia(0.02) contrast(1.03) saturate(1.02);
+    }
+
+    .polaroid-zoom-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(43, 43, 43, 0.74);
+      color: #FAF6EE;
+      font-family: var(--font-hand);
+      font-size: 0.95rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.25s ease;
+    }
+
+    .polaroid-card:hover .polaroid-zoom-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .polaroid-caption {
+      margin-top: 0.85rem;
+      font-family: var(--font-hand);
+      font-size: 1.42rem;
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .polaroid-meta {
+      margin-top: 0.28rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-hand);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+    }
+
+    /* =========================================================
+       8. SECTION 4: BIRTHDAY GAMES (20-CANDLE CAKE + WHEEL)
+       ========================================================= */
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .activity-card {
+      padding: 2.2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .activity-tape-tl {
+      top: -12px;
+      left: 26px;
+      transform: rotate(-16deg);
+    }
+
+    .activity-tape-tr {
+      top: -12px;
+      right: 26px;
+      transform: rotate(15deg);
+    }
+
+    .activity-header {
+      margin-bottom: 1.2rem;
+    }
+
+    .activity-header h3 {
+      font-family: var(--font-script);
+      font-size: 2.05rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .activity-header p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      max-width: 410px;
+      margin-inline: auto;
+    }
+
+    /* Cake Controls & Meter */
+    .cake-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .flame-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: 6px;
+      border: 1px dashed rgba(43, 43, 43, 0.25);
+      background: rgba(230, 184, 156, 0.3);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .mic-meter-wrap {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.26rem 0.75rem;
+      border-radius: 999px;
+      background: var(--parchment);
+      border: 1px solid rgba(43, 43, 43, 0.2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mic-meter-wrap.is-active {
+      display: inline-flex;
+    }
+
+    .mic-meter-bar {
+      width: 66px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(43, 43, 43, 0.12);
+      overflow: hidden;
+    }
+
+    .mic-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sage), var(--dusty-rose-deep));
+      transition: width 0.08s linear;
+    }
+
+    /* Cake Stage (Percentage-Locked to SVG viewBox 420x300) */
+    .cake-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 420 / 300;
+      margin: 0.8rem auto 1.2rem;
+      user-select: none;
+    }
+
+    .cake-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 14px 24px rgba(58, 45, 32, 0.14));
+    }
+
+    .candle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .candle-row {
+      position: absolute;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      pointer-events: auto;
+    }
+
+    .candle-row-top {
+      top: 30.7%;
+      left: 50%;
+      width: 42%;
+      transform: translate(-50%, -100%);
+    }
+
+    .candle-row-bottom-left {
+      top: 55%;
+      left: 16.5%;
+      width: 25.5%;
+      transform: translateY(-100%);
+    }
+
+    .candle-row-bottom-right {
+      top: 55%;
+      right: 16.5%;
+      width: 25.5%;
+      transform: translateY(-100%);
+    }
+
+    .candle-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 4px 1px 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .candle-btn:hover {
+      transform: translateY(-2px) scale(1.12);
+    }
+
+    .candle-flame-wrap {
+      position: relative;
+      width: clamp(9px, 2.5vw, 13px);
+      height: clamp(13px, 3.6vw, 19px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .candle-flame {
+      width: clamp(7px, 2vw, 10px);
+      height: clamp(11px, 3vw, 15px);
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 72%, #FFF9D2 0%, #F5C36A 48%, #DE7C5A 100%);
+      box-shadow: 0 0 11px rgba(245, 195, 106, 0.88), 0 0 20px rgba(222, 124, 90, 0.48);
+      transform-origin: bottom center;
+      animation: flameFlicker 0.85s ease-in-out infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .candle-btn:nth-child(even) .candle-flame {
+      animation-delay: -0.35s;
+      animation-duration: 0.72s;
+    }
+
+    .candle-btn:nth-child(3n) .candle-flame {
+      animation-delay: -0.6s;
+      animation-duration: 0.95s;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1, 1) rotate(-3deg); }
+      50% { transform: scale(1.06, 0.94) rotate(2deg); }
+      100% { transform: scale(0.95, 1.08) rotate(-1.5deg); }
+    }
+
+    .candle-smoke {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(110, 102, 96, 0.52);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .candle-btn.is-out .candle-flame {
+      opacity: 0;
+      transform: scale(0.1);
+      animation: none;
+      box-shadow: none;
+    }
+
+    .candle-btn.just-blown .candle-smoke {
+      animation: smokeRise 0.95s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translate(-50%, 0) scale(0.7); }
+      60% { opacity: 0.45; transform: translate(-35%, -20px) scale(1.6); }
+      100% { opacity: 0; transform: translate(-65%, -36px) scale(2.1); }
+    }
+
+    .candle-wick {
+      width: 2px;
+      height: clamp(3px, 0.9vw, 5px);
+      background: var(--ink);
+      border-radius: 2px;
+    }
+
+    .candle-body {
+      width: clamp(5.5px, 1.8vw, 8.5px);
+      height: clamp(16px, 5vw, 25px);
+      border-radius: 3px 3px 2px 2px;
+      background: repeating-linear-gradient(
+        -35deg,
+        #FAF6EE,
+        #FAF6EE 4px,
+        #D8A7A7 4px,
+        #D8A7A7 8px
+      );
+      border: 1px solid rgba(43, 43, 43, 0.25);
+    }
+
+    .candle-btn:nth-child(even) .candle-body {
+      background: repeating-linear-gradient(
+        -35deg,
+        #9EA898,
+        #9EA898 4px,
+        #FAF6EE 4px,
+        #FAF6EE 8px
+      );
+    }
+
+    .cake-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .btn-game {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.66rem 1.18rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-game-primary {
+      background: linear-gradient(135deg, var(--dusty-rose), var(--peach));
+      color: var(--ink);
+      box-shadow: 0 8px 18px rgba(58, 45, 32, 0.14);
+    }
+
+    .btn-game-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(58, 45, 32, 0.2);
+    }
+
+    .btn-game-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-game-soft {
+      background: var(--parchment);
+      color: var(--ink);
+      border-color: rgba(43, 43, 43, 0.26);
+    }
+
+    .btn-game-soft:hover {
+      background: rgba(158, 168, 152, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .mic-hint {
+      margin-top: 0.65rem;
+      min-height: 1.3em;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    /* Prize Wheel */
+    .wheel-stage {
+      position: relative;
+      width: min(370px, 100%);
+      aspect-ratio: 1 / 1;
+      margin: 0.4rem auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      width: 38px;
+      height: 44px;
+      filter: drop-shadow(0 4px 8px rgba(43, 43, 43, 0.24));
+      transform-origin: 50% 8px;
+      transition: transform 0.08s ease;
+    }
+
+    .wheel-pointer.tick {
+      transform: translateX(-50%) rotate(-16deg);
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 16px 28px rgba(58, 45, 32, 0.16));
+    }
+
+    .wheel-rotor {
+      transform-origin: 250px 250px;
+      will-change: transform;
+    }
+
+    .wheel-center-hub {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #FAF6EE;
+      border: 3.5px solid var(--ink);
+      box-shadow: 0 8px 18px rgba(43, 43, 43, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .wheel-center-hub:hover {
+      transform: scale(1.06);
+    }
+
+    .vouchers-tray {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 28px;
+    }
+
+    .voucher-chip {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--parchment);
+      border: 1px dashed rgba(43, 43, 43, 0.28);
+      padding: 0.16rem 0.68rem;
+      border-radius: 6px;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.7); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* =========================================================
+       9. MODALS (LIGHTBOX, WISH POPUP, VOUCHER POPUP)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(43, 43, 43, 0.68);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      position: relative;
+      width: min(490px, 100%);
+      background: #FAF6EE;
+      border: 2px solid rgba(43, 43, 43, 0.24);
+      border-radius: 16px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 28px 65px rgba(43, 43, 43, 0.34);
+      transform: scale(0.92) translateY(14px);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.is-open .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(43, 43, 43, 0.22);
+      background: var(--parchment);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: #FAF6EE;
+    }
+
+    .modal-title {
+      font-family: var(--font-script);
+      font-size: 2.25rem;
+      color: var(--ink);
+      margin: 0.55rem 0 0.4rem;
+      line-height: 1.15;
+    }
+
+    .modal-text {
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .wish-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+    }
+
+    .wish-input {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid rgba(43, 43, 43, 0.25);
+      background: #FFFCF7;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .wish-input:focus {
+      border-color: var(--sage-deep);
+      box-shadow: 0 0 0 3px rgba(158, 168, 152, 0.35);
+    }
+
+    .voucher-ticket {
+      background: var(--parchment);
+      border: 2px dashed rgba(43, 43, 43, 0.34);
+      border-radius: 12px;
+      padding: 1.2rem 1rem;
+      margin: 0.85rem 0 1.2rem;
+    }
+
+    .voucher-ticket-badge {
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+      margin-bottom: 0.25rem;
+    }
+
+    .voucher-ticket-prize {
+      font-family: var(--font-script);
+      font-size: 2rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .voucher-ticket-sub {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    /* Lightbox Modal */
+    .lightbox-box {
+      position: relative;
+      width: min(740px, 100%);
+      background: #FFFCF7;
+      border-radius: 10px;
+      padding: 1.1rem 1.1rem 1.45rem;
+      border: 1px solid rgba(43, 43, 43, 0.16);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.42);
+      transform: scale(0.94);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+    }
+
+    .modal-backdrop.is-open .lightbox-box {
+      transform: scale(1);
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      background: var(--parchment-aged);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 70vh;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(43, 43, 43, 0.25);
+      background: rgba(250, 246, 238, 0.9);
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--ink);
+      color: #FAF6EE;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .lightbox-prev { left: 12px; }
+    .lightbox-next { right: 12px; }
+
+    .lightbox-caption {
+      margin-top: 0.95rem;
+      font-family: var(--font-hand);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .lightbox-tag {
+      font-family: var(--font-hand);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+      margin-top: 0.2rem;
+    }
+
+    /* =========================================================
+       10. FOOTER
+       ========================================================= */
+    .site-footer {
+      padding: 3rem 1rem 3.4rem;
+      text-align: center;
+      border-top: 1.5px dashed rgba(43, 43, 43, 0.18);
+      background: linear-gradient(180deg, transparent 0%, rgba(230, 184, 156, 0.2) 100%);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .waving-panda {
+      width: 86px;
+      height: 86px;
+    }
+
+    .waving-arm {
+      transform-origin: 64px 58px;
+      animation: pandaWave 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pandaWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-22deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-18deg); }
+    }
+
+    .footer-signoff {
+      font-family: var(--font-hand);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .footer-signoff span {
+      color: var(--dusty-rose-deep);
+    }
+
+    .footer-top-link {
+      font-family: var(--font-hand);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.28rem 0.9rem;
+      border-radius: 999px;
+      background: var(--parchment-light);
+      border: 1.5px solid rgba(43, 43, 43, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .footer-top-link:hover {
+      background: var(--sage);
+      color: #FFFCF7;
+    }
+
+    /* =========================================================
+       11. RESPONSIVE BREAKPOINTS & REDUCED MOTION
+       ========================================================= */
+    @media (max-width: 1024px) {
+      .flip-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .polaroid-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .china-plate {
+        opacity: 0.4;
+        width: 220px;
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .scrapbook-nav {
+        display: none;
+      }
+
+      .china-plate,
+      .pressed-edge-flower {
+        display: none;
+      }
+
+      .section {
+        padding: 4rem 0;
+      }
+
+      .hero {
+        padding-top: 5.2rem;
+      }
+
+      .hero-stage {
+        margin-top: 6.2rem;
+      }
+
+      .hero-card {
+        padding: 2.35rem 1.35rem 2.1rem;
+      }
+
+      .letter-card {
+        padding: 2.2rem 1.35rem;
+      }
+
+      .letter-flower-right {
+        width: 78px;
+        top: -20px;
+        right: -10px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .flip-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flip-card,
+      .flip-card-inner {
+        min-height: 270px;
+      }
+
+      .polaroid-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin-inline: auto;
+      }
+
+      .polaroid-card:nth-child(2),
+      .polaroid-card:nth-child(4) {
+        margin-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pressed-edge-flower, .hero-panda-wrap, .hero-scroll-cue, .candle-flame, .waving-arm, .hero-flower-pin, .letter-flower-right, .intro-flower-decor {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       OPENING PANDA INTRO VIDEO IN TILTED VINTAGE POLAROID FRAME
+       ========================================================= -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Opening birthday panda intro">
+    <div class="intro-polaroid-wrap">
+      <span class="washi-tape intro-tape-tl" aria-hidden="true"></span>
+      <span class="washi-tape intro-tape-tr" aria-hidden="true"></span>
+
+      <div class="intro-polaroid">
+        <div class="intro-video-frame">
+          <canvas id="panda-intro-canvas" width="640" height="480"></canvas>
+          <span class="intro-video-badge">☀️ Sunlit Bamboo Reel</span>
+        </div>
+
+        <p class="intro-caption">A little sunlit panda hello for your 20th, Kashish 🎋🐼</p>
+
+        <div class="intro-controls">
+          <div class="intro-play-group">
+            <button type="button" id="intro-play-btn" class="intro-btn-small" aria-label="Pause intro animation">
+              ⏸ Pause
+            </button>
+            <div class="intro-progress-track" title="Intro progress">
+              <div id="intro-progress-fill" class="intro-progress-fill"></div>
+            </div>
+          </div>
+
+          <button type="button" id="intro-skip-btn" class="intro-skip-btn">
+            Open Scrapbook →
+          </button>
+        </div>
+      </div>
+
+      <!-- Pressed Peach Wildflower Accent on Intro Polaroid -->
+      <svg class="intro-flower-decor" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M35 104 Q52 68 74 36" stroke="#7A8674" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M48 76 Q30 62 22 50" stroke="#7A8674" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="26" cy="54" rx="10" ry="5" transform="rotate(-35 26 54)" fill="#9EA898"/>
+        <ellipse cx="64" cy="64" rx="12" ry="5.5" transform="rotate(24 64 64)" fill="#9EA898"/>
+        <g transform="translate(76 34)">
+          <circle cx="0" cy="-12" r="9" fill="#E6B89C"/>
+          <circle cx="11" cy="-3" r="9" fill="#E6B89C"/>
+          <circle cx="7" cy="10" r="9" fill="#D8A7A7"/>
+          <circle cx="-7" cy="10" r="9" fill="#D8A7A7"/>
+          <circle cx="-11" cy="-3" r="9" fill="#E6B89C"/>
+          <circle cx="0" cy="0" r="6" fill="#FAF6EE" stroke="#2B2B2B" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(46 46) scale(0.65)">
+          <circle cx="0" cy="-10" r="7" fill="#FAF6EE"/>
+          <circle cx="9" cy="-2" r="7" fill="#FAF6EE"/>
+          <circle cx="6" cy="8" r="7" fill="#E6B89C"/>
+          <circle cx="-6" cy="8" r="7" fill="#E6B89C"/>
+          <circle cx="-9" cy="-2" r="7" fill="#FAF6EE"/>
+          <circle cx="0" cy="0" r="4" fill="#7A8674"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Vintage Scrapbook Edge Cutouts (Rose-Patterned China Plates & Pressed Flowers) -->
+  <div class="scrapbook-edges" aria-hidden="true">
+    <!-- Left Vintage Pastel Rose China Plate Cutout -->
+    <svg class="china-plate china-plate-left" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="130" r="122" fill="#FAF6EE" stroke="#D8A7A7" stroke-width="3"/>
+      <circle cx="130" cy="130" r="108" fill="none" stroke="#9EA898" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <circle cx="130" cy="130" r="76" fill="#F4EFE6" stroke="#E6B89C" stroke-width="2"/>
+      <!-- Rose Garland Around Rim -->
+      <g fill="#D8A7A7" opacity="0.88">
+        <circle cx="130" cy="36" r="11"/>
+        <circle cx="202" cy="70" r="10"/>
+        <circle cx="222" cy="144" r="11"/>
+        <circle cx="184" cy="208" r="10"/>
+        <circle cx="102" cy="220" r="11"/>
+        <circle cx="48" cy="176" r="10"/>
+        <circle cx="48" cy="86" r="10"/>
+      </g>
+      <g fill="#9EA898" opacity="0.8">
+        <ellipse cx="147" cy="39" rx="9" ry="4" transform="rotate(20 147 39)"/>
+        <ellipse cx="214" cy="84" rx="9" ry="4" transform="rotate(65 214 84)"/>
+        <ellipse cx="215" cy="164" rx="9" ry="4" transform="rotate(115 215 164)"/>
+        <ellipse cx="168" cy="216" rx="9" ry="4" transform="rotate(160 168 216)"/>
+      </g>
+    </svg>
+
+    <!-- Right Vintage Pastel Rose China Plate Cutout -->
+    <svg class="china-plate china-plate-right" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="130" r="122" fill="#FAF6EE" stroke="#D8A7A7" stroke-width="3"/>
+      <circle cx="130" cy="130" r="108" fill="none" stroke="#D8A7A7" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="130" cy="130" r="78" fill="#F4EFE6" stroke="#9EA898" stroke-width="2"/>
+      <g fill="#E6B89C" opacity="0.88">
+        <circle cx="130" cy="36" r="11"/>
+        <circle cx="202" cy="70" r="10"/>
+        <circle cx="222" cy="144" r="11"/>
+        <circle cx="184" cy="208" r="10"/>
+        <circle cx="102" cy="220" r="11"/>
+        <circle cx="48" cy="176" r="10"/>
+        <circle cx="48" cy="86" r="10"/>
+      </g>
+    </svg>
+
+    <!-- Pressed Queen Anne's Lace / Dried Wildflowers Floating on Corners -->
+    <svg class="pressed-edge-flower pressed-edge-tr" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M58 112 Q64 74 52 38" stroke="#7A8674" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M58 68 Q40 52 32 34" stroke="#7A8674" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M60 66 Q80 54 88 38" stroke="#7A8674" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Queen Anne's Lace Cluster -->
+      <g fill="#E6B89C">
+        <circle cx="52" cy="26" r="6"/><circle cx="40" cy="30" r="5"/><circle cx="64" cy="30" r="5"/>
+        <circle cx="30" cy="34" r="5"/><circle cx="88" cy="36" r="5"/>
+      </g>
+      <g fill="#FAF6EE" stroke="#D8A7A7" stroke-width="0.9">
+        <circle cx="46" cy="20" r="4"/><circle cx="58" cy="20" r="4"/><circle cx="52" cy="34" r="4"/>
+      </g>
+    </svg>
+
+    <svg class="pressed-edge-flower pressed-edge-bl" viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M26 116 Q56 80 86 38" stroke="#7A8674" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="46" cy="92" rx="13" ry="5" transform="rotate(-48 46 92)" fill="#9EA898"/>
+      <ellipse cx="66" cy="70" rx="13" ry="5" transform="rotate(20 66 70)" fill="#9EA898"/>
+      <g transform="translate(88 34)">
+        <circle cx="0" cy="-12" r="9" fill="#D8A7A7"/>
+        <circle cx="11" cy="-3" r="9" fill="#D8A7A7"/>
+        <circle cx="7" cy="10" r="9" fill="#E6B89C"/>
+        <circle cx="-7" cy="10" r="9" fill="#E6B89C"/>
+        <circle cx="-11" cy="-3" r="9" fill="#D8A7A7"/>
+        <circle cx="0" cy="0" r="5" fill="#FAF6EE"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Interactive Particle Canvas (Petals, Sparkles, Ink Panda Paws) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Handwritten Scrapbook Navigation -->
+  <nav class="scrapbook-nav" aria-label="Page sections">
+    <a href="#hero">Home</a>
+    <a href="#memories">Memories</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#activities">Games</a>
+  </nav>
+
+  <!-- Floating Music Toggle Button (Top-Right) -->
+  <button
+    type="button"
+    id="audio-toggle"
+    class="audio-toggle"
+    aria-label="Unmute birthday melody"
+    aria-pressed="false"
+  >
+    <span class="sound-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="audio-toggle-label">Music: Off</span>
+  </button>
+
+  <!-- =========================================================
+       SECTION 1: HERO SECTION (HANDWRITTEN CURSIVE + PEEKING PANDA)
+       ========================================================= -->
+  <header id="hero" class="hero">
+    <div class="hero-top-script">
+      <h1 class="hero-cursive-main">Happy Birthday</h1>
+      <p class="hero-cursive-sub">to Kashish — stepping into Chapter 20 ✨</p>
+    </div>
+
+    <div class="hero-stage">
+      <!-- Peeking Vintage Panda Mascot (Floral Party Hat + Round Glasses) -->
+      <div
+        id="hero-panda"
+        class="hero-panda-wrap"
+        role="button"
+        tabindex="0"
+        title="Boop the birthday panda!"
+        aria-label="Vintage scrapbook panda mascot wearing glasses and a party hat"
+      >
+        <svg viewBox="0 0 240 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Dusty Rose & Peach Party Hat -->
+          <g transform="translate(122 8) rotate(12)">
+            <polygon points="0,48 22,0 44,48" fill="#D8A7A7" stroke="#2B2B2B" stroke-width="2.8" stroke-linejoin="round" />
+            <circle cx="17" cy="24" r="3.4" fill="#FAF6EE" />
+            <circle cx="29" cy="34" r="3.4" fill="#9EA898" />
+            <circle cx="14" cy="39" r="3.2" fill="#E6B89C" />
+            <circle cx="25" cy="17" r="2.6" fill="#FAF6EE" />
+            <circle cx="22" cy="-2" r="7.5" fill="#E6B89C" stroke="#2B2B2B" stroke-width="2.4" />
+          </g>
+
+          <!-- Panda Ears -->
+          <circle cx="63" cy="54" r="25" fill="#2B2B2B" />
+          <circle cx="64" cy="56" r="12" fill="#D8A7A7" opacity="0.88" />
+          <circle cx="177" cy="54" r="25" fill="#2B2B2B" />
+          <circle cx="176" cy="56" r="12" fill="#D8A7A7" opacity="0.88" />
+
+          <!-- Panda Head (Warm Cream Paper White) -->
+          <ellipse cx="120" cy="103" rx="68" ry="56" fill="#FFFCF7" stroke="#2B2B2B" stroke-width="3.2" />
+
+          <!-- Eye Patches -->
+          <ellipse cx="90" cy="96" rx="18" ry="15" transform="rotate(-14 90 96)" fill="#2B2B2B" />
+          <ellipse cx="150" cy="96" rx="18" ry="15" transform="rotate(14 150 96)" fill="#2B2B2B" />
+
+          <!-- Cool Warm-Tinted Glasses -->
+          <g>
+            <path d="M53 91 H68" stroke="#2B2B2B" stroke-width="3.8" stroke-linecap="round" />
+            <path d="M172 91 H187" stroke="#2B2B2B" stroke-width="3.8" stroke-linecap="round" />
+            <rect x="66" y="80" width="44" height="27" rx="10" fill="#463C38" stroke="#2B2B2B" stroke-width="3" />
+            <rect x="130" y="80" width="44" height="27" rx="10" fill="#463C38" stroke="#2B2B2B" stroke-width="3" />
+            <path d="M110 89 Q120 84 130 89" stroke="#E6B89C" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M74 87 L82 99 M82 85 L88 94" stroke="#FAF6EE" stroke-width="2.4" stroke-linecap="round" opacity="0.8" />
+            <path d="M138 87 L146 99 M146 85 L152 94" stroke="#FAF6EE" stroke-width="2.4" stroke-linecap="round" opacity="0.8" />
+          </g>
+
+          <!-- Peach Blush Cheeks -->
+          <ellipse cx="70" cy="117" rx="10" ry="6" fill="#E6B89C" opacity="0.9" />
+          <ellipse cx="170" cy="117" rx="10" ry="6" fill="#E6B89C" opacity="0.9" />
+
+          <!-- Nose & Smile -->
+          <ellipse cx="120" cy="112" rx="7.5" ry="5.5" fill="#2B2B2B" />
+          <path d="M112 121 Q120 129 128 121" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+
+      <!-- Paws Layered Over Card Border -->
+      <div class="hero-panda-paws" aria-hidden="true">
+        <svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <ellipse cx="52" cy="22" rx="22" ry="15" fill="#2B2B2B" />
+            <ellipse cx="52" cy="24" rx="10" ry="6.5" fill="#D8A7A7" />
+            <circle cx="42" cy="15" r="3" fill="#D8A7A7" />
+            <circle cx="52" cy="13" r="3" fill="#D8A7A7" />
+            <circle cx="62" cy="15" r="3" fill="#D8A7A7" />
+          </g>
+          <g>
+            <ellipse cx="188" cy="22" rx="22" ry="15" fill="#2B2B2B" />
+            <ellipse cx="188" cy="24" rx="10" ry="6.5" fill="#D8A7A7" />
+            <circle cx="178" cy="15" r="3" fill="#D8A7A7" />
+            <circle cx="188" cy="13" r="3" fill="#D8A7A7" />
+            <circle cx="198" cy="15" r="3" fill="#D8A7A7" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Hero Scrapbook Card -->
+      <div class="hero-card">
+        <span class="washi-tape hero-tape-left" aria-hidden="true"></span>
+        <span class="washi-tape hero-tape-right" aria-hidden="true"></span>
+
+        <div class="hero-badge">🌿 Chapter 20 Scrapbook • From Pragam</div>
+        <h2 class="hero-card-name">
+          Cheers to <span>20</span>, Kashish!
+        </h2>
+        <p class="hero-subtitle">
+          Welcome to your twenties! Your favorite junior put together this little vintage scrapbook of inside jokes, Polaroids, and birthday surprises just for you.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="launch-btn" class="btn-launch">
+            <span>🎉</span>
+            <span id="launch-btn-text">Launch Celebration</span>
+          </button>
+          <button type="button" id="replay-intro-btn" class="btn-secondary">
+            🎬 Replay Panda Intro
+          </button>
+          <a href="#memories" class="btn-secondary">Read Your Letter 💌</a>
+        </div>
+
+        <!-- Pressed Wildflower Sprig Pinned at Card Corner -->
+        <svg class="hero-flower-pin" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 95 Q48 64 72 30" stroke="#7A8674" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="42" cy="70" rx="11" ry="4.5" transform="rotate(-40 42 70)" fill="#9EA898"/>
+          <ellipse cx="62" cy="54" rx="11" ry="4.5" transform="rotate(24 62 54)" fill="#9EA898"/>
+          <g transform="translate(74 28)">
+            <circle cx="0" cy="-10" r="8" fill="#E6B89C"/>
+            <circle cx="9" cy="-3" r="8" fill="#E6B89C"/>
+            <circle cx="6" cy="8" r="8" fill="#D8A7A7"/>
+            <circle cx="-6" cy="8" r="8" fill="#D8A7A7"/>
+            <circle cx="-9" cy="-3" r="8" fill="#E6B89C"/>
+            <circle cx="0" cy="0" r="4.5" fill="#FAF6EE" stroke="#2B2B2B" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
+
+      <a href="#memories" class="hero-scroll-cue">
+        <span>Turn the scrapbook page</span>
+        <span>↓</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 2: HEARTFELT LETTER & VINTAGE KEEPSAKE FLIP CARDS
+         ========================================================= -->
+    <section id="memories" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-stamp">💌 Pressed With Love</span>
+          <h2 class="section-title">A Note &amp; <span class="script-accent">Memory Vault</span></h2>
+          <p class="section-subtitle">
+            Before the candles and wheel spins begin, here is a heartfelt note celebrating you stepping into your 20s—and a few favorite stories tucked inside.
+          </p>
+        </div>
+
+        <!-- Aged Parchment Stationery Letter -->
+        <div class="letter-wrapper reveal">
+          <span class="washi-tape letter-tape-tl" aria-hidden="true"></span>
+          <span class="washi-tape letter-tape-tr" aria-hidden="true"></span>
+
+          <svg class="letter-flower-right" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M56 102 Q58 66 48 32" stroke="#7A8674" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M54 62 Q72 48 80 34" stroke="#7A8674" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="48" cy="24" r="6" fill="#E6B89C"/>
+            <circle cx="38" cy="30" r="5" fill="#FAF6EE" stroke="#D8A7A7" stroke-width="1"/>
+            <circle cx="58" cy="30" r="5" fill="#FAF6EE" stroke="#D8A7A7" stroke-width="1"/>
+            <circle cx="80" cy="33" r="5.5" fill="#D8A7A7"/>
+          </svg>
+
+          <article class="letter-card">
+            <div class="letter-meta">
+              <h3 class="letter-heading">Dear Kashish,</h3>
+              <span class="letter-stamp">Happy 20th • From Your Favorite Junior</span>
+            </div>
+            <div class="letter-body">
+              <p>
+                <strong>Happy 20th Birthday, Kashish!</strong> Welcome to Chapter 20—it is officially <em>your</em> twenties era, and I couldn't be more excited to cheer you on as you step into this whole new decade!
+              </p>
+              <p>
+                Honestly, I don't say it enough, but I feel ridiculously lucky to have a college senior who genuinely feels like a best friend. You somehow balance being the go-to senior with the best advice, the warmest and funniest energy in every hangout, and still the most fiercely competitive menace the second a deck of <strong>UNO cards</strong> hits the table.
+              </p>
+              <p>
+                From the chaos of my first Damru at college with you and the gang to random laughs between classes and late-night catch-ups, you make college life effortlessly brighter. May your 20s bring you huge wins, zero stress, endless iced coffees, and everything you deserve—your favorite junior will always be right here cheering the loudest for you!
+              </p>
+            </div>
+            <div class="letter-signoff">
+              <div class="letter-signature">
+                <span>With all the love, respect &amp; zero +4 mercy,</span>
+                Pragam 🐼🌿
+              </div>
+              <div class="wax-seal" title="Chapter 20 Wax Seal" aria-hidden="true">20</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3D Memory Flip Cards -->
+        <div class="flip-section-label reveal">
+          <h3>Core Memories &amp; Inside Jokes</h3>
+          <p>Hover or tap any keepsake card to flip it over ✨</p>
+        </div>
+
+        <div id="flip-grid" class="flip-grid reveal">
+          <!-- Populated cleanly from FLIP_CARDS_CONFIG -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: VINTAGE POLAROID GALLERY
+         ========================================================= -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-stamp">📸 Scrapbook Snapshots</span>
+          <h2 class="section-title">The <span class="script-accent">Polaroid</span> Page</h2>
+          <p class="section-subtitle">
+            Pinned with sage tape and good vibes—hover to tilt or click any Polaroid to open the full view.
+          </p>
+        </div>
+
+        <div id="polaroid-grid" class="polaroid-grid reveal">
+          <!-- Populated cleanly from PHOTOS_CONFIG -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: BIRTHDAY GAMES ZONE (CAKE + WHEEL)
+         ========================================================= -->
+    <section id="activities" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-stamp">🎂 Birthday Games</span>
+          <h2 class="section-title">Candles &amp; <span class="script-accent">Prize Wheel</span></h2>
+          <p class="section-subtitle">
+            Blow out all 20 candles to unlock your birthday wish, then spin the wheel to claim real-life vouchers from Pragam!
+          </p>
+        </div>
+
+        <div class="activity-grid">
+          <!-- Activity 1: 20-Candle Vintage Panda Cake -->
+          <div class="paper-card activity-card reveal">
+            <span class="washi-tape activity-tape-tl" aria-hidden="true"></span>
+            <span class="washi-tape activity-tape-tr" aria-hidden="true"></span>
+
+            <div class="activity-header">
+              <h3>Blow Out All 20 Candles</h3>
+              <p>
+                Blow into your microphone, tap individual flames, or press the quick button to unlock your Chapter 20 wish!
+              </p>
+            </div>
+
+            <div class="cake-status-row">
+              <span id="flame-counter" class="flame-counter">🔥 20 / 20 Flames Lit</span>
+              <div id="mic-meter-wrap" class="mic-meter-wrap" aria-live="polite">
+                <span>💨 Breath</span>
+                <div class="mic-meter-bar">
+                  <div id="mic-meter-fill" class="mic-meter-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cake-stage">
+              <!-- Vintage Scrapbook Tiered Panda Cake SVG -->
+              <svg class="cake-svg" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Porcelain Cake Plate -->
+                <ellipse cx="210" cy="268" rx="178" ry="20" fill="#FAF6EE" stroke="#2B2B2B" stroke-width="2.4" />
+                <ellipse cx="210" cy="263" rx="160" ry="14" fill="#F4EFE6" stroke="#D8A7A7" stroke-width="1.5" stroke-dasharray="5 4" />
+                <path d="M185 280 L175 294 H245 L235 280 Z" fill="#9EA898" stroke="#2B2B2B" stroke-width="2" />
+
+                <!-- Bottom Tier (Dusty Rose Cake) -->
+                <rect x="64" y="160" width="292" height="98" rx="22" fill="#D8A7A7" stroke="#2B2B2B" stroke-width="2.6" />
+                <!-- Peach Cream Icing Drip -->
+                <path d="M66 172 Q88 194 110 172 Q132 194 154 172 Q176 194 198 172 Q220 194 242 172 Q264 194 286 172 Q308 194 330 172 Q344 185 354 172 L354 162 Q210 156 66 162 Z" fill="#E6B89C" />
+                <circle cx="88" cy="242" r="5" fill="#FAF6EE" />
+                <circle cx="115" cy="244" r="5" fill="#FAF6EE" />
+                <circle cx="142" cy="245" r="5" fill="#FAF6EE" />
+                <circle cx="278" cy="245" r="5" fill="#FAF6EE" />
+                <circle cx="305" cy="244" r="5" fill="#FAF6EE" />
+                <circle cx="332" cy="242" r="5" fill="#FAF6EE" />
+
+                <!-- Cute Vintage Ink Panda Face on Cake -->
+                <g transform="translate(210 218)">
+                  <circle cx="-22" cy="-20" r="10" fill="#2B2B2B" />
+                  <circle cx="22" cy="-20" r="10" fill="#2B2B2B" />
+                  <ellipse cx="0" cy="0" rx="28" ry="22" fill="#FAF6EE" stroke="#2B2B2B" stroke-width="2.4" />
+                  <ellipse cx="-10" cy="-3" rx="6" ry="7.5" transform="rotate(-14 -10 -3)" fill="#2B2B2B" />
+                  <ellipse cx="10" cy="-3" rx="6" ry="7.5" transform="rotate(14 10 -3)" fill="#2B2B2B" />
+                  <circle cx="-9" cy="-4" r="2" fill="#FAF6EE" />
+                  <circle cx="11" cy="-4" r="2" fill="#FAF6EE" />
+                  <ellipse cx="-16" cy="7" rx="4.5" ry="2.8" fill="#E6B89C" />
+                  <ellipse cx="16" cy="7" rx="4.5" ry="2.8" fill="#E6B89C" />
+                  <ellipse cx="0" cy="5" rx="3.5" ry="2.5" fill="#2B2B2B" />
+                  <path d="M-4 9 Q0 13 4 9" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" fill="none" />
+                </g>
+
+                <!-- Top Tier (Parchment Cream with Sage Drip Icing) -->
+                <rect x="112" y="88" width="196" height="76" rx="18" fill="#FAF6EE" stroke="#2B2B2B" stroke-width="2.6" />
+                <path d="M114 96 C114 88 306 88 306 96 L306 112 C294 126 286 106 276 116 C264 134 252 108 240 120 C228 136 216 110 202 122 C188 138 176 110 162 118 C150 132 138 108 126 118 C120 122 114 114 114 110 Z" fill="#9EA898" />
+                <!-- Handwritten "20" Emblem -->
+                <rect x="184" y="123" width="52" height="30" rx="15" fill="#F4EFE6" stroke="#2B2B2B" stroke-width="2" />
+                <text x="210" y="145" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="22" fill="#2B2B2B">20</text>
+              </svg>
+
+              <!-- 20 Interactive Candles -->
+              <div id="candle-layer" class="candle-layer">
+                <div id="candle-row-top" class="candle-row candle-row-top"></div>
+                <div id="candle-row-bottom-left" class="candle-row candle-row-bottom-left"></div>
+                <div id="candle-row-bottom-right" class="candle-row candle-row-bottom-right"></div>
+              </div>
+            </div>
+
+            <div class="cake-controls">
+              <button type="button" id="mic-blow-btn" class="btn-game btn-game-primary">
+                <span>🎤</span>
+                <span id="mic-btn-text">Blow via Mic</span>
+              </button>
+              <button type="button" id="blow-all-btn" class="btn-game btn-game-soft">
+                💨 Blow Out All Candles
+              </button>
+              <button type="button" id="relight-btn" class="btn-game btn-game-soft">
+                🕯️ Relight
+              </button>
+            </div>
+            <p id="mic-hint" class="mic-hint">Tip: Tap individual flames or blow gently into your mic!</p>
+          </div>
+
+          <!-- Activity 2: Spin the 20th Birthday Wheel -->
+          <div class="paper-card activity-card reveal">
+            <span class="washi-tape activity-tape-tl" aria-hidden="true"></span>
+            <span class="washi-tape activity-tape-tr" aria-hidden="true"></span>
+
+            <div class="activity-header">
+              <h3>Spin the 20th Birthday Wheel</h3>
+              <p>
+                Every spin wins a real-life birthday voucher from your favorite junior! Give it a spin, birthday girl.
+              </p>
+            </div>
+
+            <div class="wheel-stage">
+              <svg id="wheel-pointer" class="wheel-pointer" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 44 L5 14 C3 6 10 2 20 2 C30 2 37 6 35 14 Z" fill="#2B2B2B" stroke="#FAF6EE" stroke-width="2.5" />
+                <circle cx="20" cy="14" r="5" fill="#E6B89C" />
+              </svg>
+
+              <svg id="wheel-svg" class="wheel-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="250" cy="250" r="244" fill="#2B2B2B" />
+                <circle cx="250" cy="250" r="234" fill="#FAF6EE" />
+                <g id="wheel-rim-lights"></g>
+                <g id="wheel-rotor" class="wheel-rotor"></g>
+              </svg>
+
+              <button
+                type="button"
+                id="wheel-center-btn"
+                class="wheel-center-hub"
+                title="Spin the wheel!"
+                aria-label="Spin the birthday wheel"
+              >
+                <svg viewBox="0 0 80 80" width="58" height="58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="20" cy="22" r="11" fill="#2B2B2B" />
+                  <circle cx="60" cy="22" r="11" fill="#2B2B2B" />
+                  <circle cx="40" cy="44" r="24" fill="#FFFCF7" stroke="#2B2B2B" stroke-width="2.5" />
+                  <ellipse cx="30" cy="42" rx="6.5" ry="8" transform="rotate(-14 30 42)" fill="#2B2B2B" />
+                  <ellipse cx="50" cy="42" rx="6.5" ry="8" transform="rotate(14 50 42)" fill="#2B2B2B" />
+                  <circle cx="31" cy="40" r="2.2" fill="#FAF6EE" />
+                  <circle cx="49" cy="40" r="2.2" fill="#FAF6EE" />
+                  <ellipse cx="22" cy="51" rx="4.5" ry="2.8" fill="#E6B89C" />
+                  <ellipse cx="58" cy="51" rx="4.5" ry="2.8" fill="#E6B89C" />
+                  <ellipse cx="40" cy="50" rx="4" ry="2.6" fill="#2B2B2B" />
+                  <path d="M35 55 Q40 60 45 55" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" fill="none" />
+                </svg>
+              </button>
+            </div>
+
+            <div>
+              <button type="button" id="spin-btn" class="btn-game btn-game-primary" style="padding: 0.78rem 1.8rem; font-size: 1.25rem;">
+                ✨ Spin the Birthday Wheel!
+              </button>
+              <div id="vouchers-tray" class="vouchers-tray" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION 5: FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <svg class="waving-panda" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="46" cy="76" rx="22" ry="18" fill="#FFFCF7" stroke="#2B2B2B" stroke-width="2.5" />
+        <path d="M26 70 Q46 78 66 70" stroke="#2B2B2B" stroke-width="6" stroke-linecap="round" fill="none" />
+        <g class="waving-arm">
+          <ellipse cx="72" cy="50" rx="8" ry="14" transform="rotate(28 72 50)" fill="#2B2B2B" />
+          <circle cx="76" cy="42" r="4" fill="#D8A7A7" />
+        </g>
+        <ellipse cx="24" cy="68" rx="7" ry="11" transform="rotate(24 24 68)" fill="#2B2B2B" />
+        <circle cx="26" cy="24" r="10" fill="#2B2B2B" />
+        <circle cx="66" cy="24" r="10" fill="#2B2B2B" />
+        <ellipse cx="46" cy="42" rx="25" ry="21" fill="#FFFCF7" stroke="#2B2B2B" stroke-width="2.5" />
+        <ellipse cx="36" cy="40" rx="6" ry="7.5" transform="rotate(-14 36 40)" fill="#2B2B2B" />
+        <ellipse cx="56" cy="40" rx="6" ry="7.5" transform="rotate(14 56 40)" fill="#2B2B2B" />
+        <circle cx="37" cy="38.5" r="2.2" fill="#FAF6EE" />
+        <circle cx="55" cy="38.5" r="2.2" fill="#FAF6EE" />
+        <ellipse cx="29" cy="48" rx="4.5" ry="2.6" fill="#E6B89C" />
+        <ellipse cx="63" cy="48" rx="4.5" ry="2.6" fill="#E6B89C" />
+        <ellipse cx="46" cy="46" rx="3.5" ry="2.5" fill="#2B2B2B" />
+        <path d="M41 51 Q46 56 51 51" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" fill="none" />
+        <path d="M84 26 C84 23 88 22 90 25 C92 22 96 23 96 26 C96 30 90 34 90 34 C90 34 84 30 84 26 Z" fill="#D8A7A7" stroke="#2B2B2B" stroke-width="1" />
+      </svg>
+
+      <p class="footer-signoff">
+        Cheers to <span>Chapter 20, Kashish!</span> Made with ❤️ by <span>Pragam</span>.
+      </p>
+      <a href="#hero" class="footer-top-link">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODALS: POLAROID LIGHTBOX, MAKE A WISH, & WON VOUCHER
+       ========================================================= -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-box">
+      <button type="button" id="lightbox-close" class="modal-close" aria-label="Close photo">✕</button>
+      <div class="lightbox-img-wrap">
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+        <img id="lightbox-img" src="" alt="" />
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <p id="lightbox-tag" class="lightbox-tag"></p>
+    </div>
+  </div>
+
+  <div id="wish-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wish-modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal="wish-modal" aria-label="Close wish popup">✕</button>
+      <div style="font-size: 2.8rem; line-height: 1;">🎂🐼✨</div>
+      <h3 id="wish-modal-title" class="modal-title">Make a Wish, Kashish!</h3>
+      <p class="modal-text">
+        All 20 candles are out! Close your eyes, make a big Chapter 20 wish, and may every dream come true this decade.
+      </p>
+      <form id="wish-form" class="wish-form">
+        <input
+          type="text"
+          id="wish-input"
+          class="wish-input"
+          placeholder="Type a secret birthday wish to tuck into this scrapbook... ✨"
+          maxlength="140"
+        />
+        <button type="submit" class="btn-game btn-game-primary" style="width: 100%; padding: 0.78rem;">
+          🌟 Seal My 20th Birthday Wish
+        </button>
+      </form>
+      <p id="wish-saved-note" class="mic-hint" style="margin-top: 0.85rem;"></p>
+    </div>
+  </div>
+
+  <div id="voucher-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="voucher-modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal="voucher-modal" aria-label="Close voucher popup">✕</button>
+      <div id="voucher-emoji" style="font-size: 2.8rem; line-height: 1;">🎟️</div>
+      <h3 id="voucher-modal-title" class="modal-title">You Won a Birthday Voucher!</h3>
+      <div class="voucher-ticket">
+        <div class="voucher-ticket-badge">Official 20th Birthday Coupon • From Pragam</div>
+        <div id="voucher-prize-name" class="voucher-ticket-prize"></div>
+        <p id="voucher-prize-desc" class="voucher-ticket-sub"></p>
+      </div>
+      <button type="button" id="claim-voucher-btn" class="btn-game btn-game-primary" style="width: 100%; padding: 0.78rem;">
+        🎉 Claim Voucher &amp; Keep Spinning
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTRO VIDEO CANVAS, PARTICLES, AUDIO, GAMES & UI
+       ========================================================= -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* ---------------------------------------------------------
+         A. CUSTOMIZABLE CONTENT CONFIG
+         --------------------------------------------------------- */
+      const FLIP_CARDS_CONFIG = [
+        {
+          tag: "Card 01 • Game Night",
+          title: "The UNO Showdowns",
+          backTitle: "Zero Senior Mercy & +4 Chaos",
+          message:
+            "Seniority goes straight out the window the second UNO starts! Nothing beats watching my otherwise wise senior go full competitive mode—dropping brutal +4 betrayals and Reverse-card chains like it's a championship final.",
+          footer: "Still no +4 truce 🃏",
+          svg: `
+            <svg viewBox="0 0 100 100" width="88" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="16" y="18" width="44" height="64" rx="8" transform="rotate(-12 16 18)" fill="#E6B89C" stroke="#2B2B2B" stroke-width="2.4"/>
+              <rect x="38" y="14" width="44" height="64" rx="8" transform="rotate(10 38 14)" fill="#D8A7A7" stroke="#2B2B2B" stroke-width="2.4"/>
+              <ellipse cx="56" cy="48" rx="16" ry="23" transform="rotate(22 56 48)" fill="#FAF6EE"/>
+              <text x="56" y="54" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="22" fill="#2B2B2B">+4</text>
+            </svg>
+          `
+        },
+        {
+          tag: "Card 02 • College Fest",
+          title: "My First Damru With You",
+          backTitle: "Iconic Fest Energy",
+          message:
+            "It was my first Damru at college with you and the gang—and it instantly became a forever core memory. The live music, chaotic side-quests, nonstop laughter, and having the coolest senior to explore the fest with made it pure 10/10 energy.",
+          footer: "Damru core memory locked 🎶",
+          svg: `
+            <svg viewBox="0 0 100 100" width="88" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 28 Q50 42 88 28" stroke="#2B2B2B" stroke-width="2.2" fill="none"/>
+              <polygon points="18,30 28,46 34,32" fill="#D8A7A7" stroke="#2B2B2B" stroke-width="1.2"/>
+              <polygon points="40,34 49,50 56,34" fill="#9EA898" stroke="#2B2B2B" stroke-width="1.2"/>
+              <polygon points="62,33 72,48 79,29" fill="#E6B89C" stroke="#2B2B2B" stroke-width="1.2"/>
+              <circle cx="34" cy="70" r="7" fill="#D8A7A7" stroke="#2B2B2B" stroke-width="1.5"/>
+              <circle cx="62" cy="66" r="7" fill="#9EA898" stroke="#2B2B2B" stroke-width="1.5"/>
+              <path d="M41 70 V48 L69 44 V66" stroke="#2B2B2B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 60 L25 54 L28 60 L34 62 L28 64 L25 70 L22 64 L16 62 Z" fill="#E6B89C"/>
+            </svg>
+          `
+        },
+        {
+          tag: "Card 03 • Senior = Bestie",
+          title: "What I Appreciate Most",
+          backTitle: "Best Advice & Effortless Vibe",
+          message:
+            "How lucky is a junior to get a senior who genuinely feels like a best friend? Whether it's solid advice, hype-up talks, or effortlessly making every single hangout better just by showing up, you're truly one of a kind.",
+          footer: "Grateful for you always 🐼",
+          svg: `
+            <svg viewBox="0 0 100 100" width="88" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="10" fill="#2B2B2B"/>
+              <circle cx="72" cy="28" r="10" fill="#2B2B2B"/>
+              <ellipse cx="50" cy="48" rx="28" ry="23" fill="#FFFCF7" stroke="#2B2B2B" stroke-width="2.4"/>
+              <ellipse cx="39" cy="45" rx="6.5" ry="7.5" transform="rotate(-14 39 45)" fill="#2B2B2B"/>
+              <ellipse cx="61" cy="45" rx="6.5" ry="7.5" transform="rotate(14 61 45)" fill="#2B2B2B"/>
+              <circle cx="40" cy="43.5" r="2" fill="#FAF6EE"/>
+              <circle cx="60" cy="43.5" r="2" fill="#FAF6EE"/>
+              <ellipse cx="50" cy="52" rx="3.8" ry="2.5" fill="#2B2B2B"/>
+              <path d="M50 74 C50 74 34 64 34 56 C34 52 38 49 42 52 C45 54 50 58 50 58 C50 58 55 54 58 52 C62 49 66 52 66 56 C66 64 50 74 50 74 Z" fill="#D8A7A7" stroke="#2B2B2B" stroke-width="1.5"/>
+            </svg>
+          `
+        },
+        {
+          tag: "Card 04 • Chapter 20",
+          title: "Chapter 20 Wish",
+          backTitle: "Your 20s Era Starts Now!",
+          message:
+            "Cheering so hard as you step into your twenties, Kashish! May this new decade bring you massive wins, dream opportunities, spontaneous adventures, and endless laughter—with your favorite junior hyping you up from the front row!",
+          footer: "Cheers to your 20s 🥂",
+          svg: `
+            <svg viewBox="0 0 100 100" width="88" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="52" r="32" fill="#E6B89C" fill-opacity="0.45" stroke="#2B2B2B" stroke-width="2.2"/>
+              <text x="50" y="64" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="34" fill="#2B2B2B">20</text>
+              <path d="M50 10 L53 19 L62 22 L53 25 L50 34 L47 25 L38 22 L47 19 Z" fill="#9EA898"/>
+              <circle cx="20" cy="30" r="3.5" fill="#D8A7A7"/>
+              <circle cx="80" cy="72" r="3.5" fill="#9EA898"/>
+            </svg>
+          `
+        }
+      ];
+
+      // Polaroids decoupled from UNO/Damru stories
+      const PHOTOS_CONFIG = [
+        {
+          src: "photo1.jpg",
+          caption: "Favorite senior-junior duo 🐼✨",
+          tag: "Snapshot 01 • Bestie Energy",
+          objectPos: "center 18%",
+          fallbackLabel: "Favorite Senior-Junior Duo"
+        },
+        {
+          src: "photo2.jpg",
+          caption: "10/10 vibes always, zero dull moments 😂🌿",
+          tag: "Snapshot 02 • Pure Laughs",
+          objectPos: "center 35%",
+          fallbackLabel: "10/10 Vibes Always"
+        },
+        {
+          src: "photo3.jpg",
+          caption: "Core memory unlocked 📸💐",
+          tag: "Snapshot 03 • Good Times Only",
+          objectPos: "center 35%",
+          fallbackLabel: "Core Memory Unlocked"
+        },
+        {
+          src: "photo4.jpg",
+          caption: "The coolest senior around — Chapter 20 ready! 🎂",
+          tag: "Snapshot 04 • Birthday Star",
+          objectPos: "center 16%",
+          fallbackLabel: "Coolest Senior Around"
+        }
+      ];
+
+      // Wheel Prizes in Warm Vintage Scrapbook Palette
+      const WHEEL_PRIZES = [
+        {
+          label: "Free Coffee Run",
+          shortLines: ["Free", "Coffee Run"],
+          emoji: "☕",
+          bg: "#9EA898",
+          text: "#FFFCF7",
+          desc: "One iced coffee (or chai) delivery straight from your favorite junior—redeemable whenever college exhaustion hits!"
+        },
+        {
+          label: "UNO Rematch (No +4s!)",
+          shortLines: ["UNO Rematch", "(No +4s!)"],
+          emoji: "🃏",
+          bg: "#FAF6EE",
+          text: "#2B2B2B",
+          desc: "Guaranteed peaceful UNO rematch where Pragam legally promises zero +4 betrayals against his favorite senior for one whole round."
+        },
+        {
+          label: "Treat on Me",
+          shortLines: ["Treat", "on Me"],
+          emoji: "🍰",
+          bg: "#D8A7A7",
+          text: "#2B2B2B",
+          desc: "A birthday treat for the coolest senior—dessert, snacks, or your favorite craving, 100% sponsored by Pragam!"
+        },
+        {
+          label: "Movie Night Pick",
+          shortLines: ["Movie Night", "Pick"],
+          emoji: "🎬",
+          bg: "#E6B89C",
+          text: "#2B2B2B",
+          desc: "Total senior veto power over our next movie or series marathon—no junior complaints allowed!"
+        },
+        {
+          label: "Damru Fest Throwback Treat",
+          shortLines: ["Damru Fest", "Throwback"],
+          emoji: "🎉",
+          bg: "#9EA898",
+          text: "#FFFCF7",
+          desc: "Official throwback celebration treat in honor of my first Damru at college with you and the gang!"
+        },
+        {
+          label: "Unlimited Meme Supply",
+          shortLines: ["Unlimited", "Memes"],
+          emoji: "😂",
+          bg: "#D8A7A7",
+          text: "#2B2B2B",
+          desc: "Lifetime VIP subscription to Pragam's finest reels, chaotic stickers, and daily senior-appreciation memes."
+        }
+      ];
+
+      const CONFETTI_COLORS = ["#D8A7A7", "#9EA898", "#E6B89C", "#FAF6EE", "#2B2B2B"];
+
+      /* ---------------------------------------------------------
+         B. OPENING PANDA INTRO VIDEO ANIMATION (SUNLIT BAMBOO REEL)
+         --------------------------------------------------------- */
+      const introOverlay = document.getElementById("intro-overlay");
+      const introCanvas = document.getElementById("panda-intro-canvas");
+      const iCtx = introCanvas.getContext("2d");
+      const introPlayBtn = document.getElementById("intro-play-btn");
+      const introSkipBtn = document.getElementById("intro-skip-btn");
+      const introProgressFill = document.getElementById("intro-progress-fill");
+      const replayIntroBtn = document.getElementById("replay-intro-btn");
+
+      const INTRO_DURATION_MS = 8500;
+      const introPollen = Array.from({ length: 24 }, () => ({
+        x: Math.random() * 640,
+        y: Math.random() * 480,
+        r: 1.5 + Math.random() * 2.5,
+        vx: 0.25 + Math.random() * 0.35,
+        vy: -0.15 - Math.random() * 0.25,
+        alpha: 0.35 + Math.random() * 0.45
+      }));
+
+      let introState = {
+        open: true,
+        paused: false,
+        elapsed: 0,
+        lastTimestamp: 0,
+        rafId: null
+      };
+
+      function drawIntroPandaScene(tMs) {
+        const w = 640;
+        const h = 480;
+        const sec = tMs / 1000;
+
+        // 1. Warm golden-hour sunlit forest backdrop
+        const skyGrad = iCtx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, "#F8EED8");
+        skyGrad.addColorStop(0.55, "#EDE2C8");
+        skyGrad.addColorStop(1, "#C9D0BE");
+        iCtx.fillStyle = skyGrad;
+        iCtx.fillRect(0, 0, w, h);
+
+        // Soft glowing sun orb
+        const sunGrad = iCtx.createRadialGradient(130, 88, 12, 130, 88, 190);
+        sunGrad.addColorStop(0, "rgba(255, 248, 224, 0.95)");
+        sunGrad.addColorStop(0.45, "rgba(230, 184, 156, 0.45)");
+        sunGrad.addColorStop(1, "rgba(230, 184, 156, 0)");
+        iCtx.fillStyle = sunGrad;
+        iCtx.fillRect(0, 0, w, h);
+
+        // Diagonal golden sunbeams
+        iCtx.save();
+        iCtx.fillStyle = "rgba(255, 247, 220, 0.22)";
+        for (let b = 0; b < 3; b++) {
+          iCtx.beginPath();
+          const offset = b * 125 + Math.sin(sec * 0.7 + b) * 14;
+          iCtx.moveTo(40 + offset, 0);
+          iCtx.lineTo(135 + offset, 0);
+          iCtx.lineTo(350 + offset, h);
+          iCtx.lineTo(205 + offset, h);
+          iCtx.closePath();
+          iCtx.fill();
+        }
+        iCtx.restore();
+
+        // 2. Background Bamboo Stalks (gently swaying)
+        const stalks = [
+          { x: 64, width: 18, color: "#8C9884", phase: 0 },
+          { x: 118, width: 13, color: "#A2AE9A", phase: 1.2 },
+          { x: 510, width: 20, color: "#8C9884", phase: 2.1 },
+          { x: 568, width: 14, color: "#9EA898", phase: 0.6 }
+        ];
+
+        stalks.forEach((st) => {
+          const sway = Math.sin(sec * 1.1 + st.phase) * 7;
+          iCtx.save();
+          iCtx.strokeStyle = st.color;
+          iCtx.lineWidth = st.width;
+          iCtx.lineCap = "round";
+          iCtx.beginPath();
+          iCtx.moveTo(st.x, h);
+          iCtx.quadraticCurveTo(st.x + sway * 0.5, h * 0.5, st.x + sway, -10);
+          iCtx.stroke();
+
+          // Bamboo joints & leaves
+          iCtx.strokeStyle = "#FAF6EE";
+          iCtx.lineWidth = 2;
+          for (let seg = 80; seg < h; seg += 72) {
+            const xAtY = st.x + sway * (1 - seg / h);
+            iCtx.beginPath();
+            iCtx.moveTo(xAtY - st.width * 0.52, seg);
+            iCtx.lineTo(xAtY + st.width * 0.52, seg);
+            iCtx.stroke();
+
+            // Leaves
+            iCtx.fillStyle = st.color;
+            iCtx.beginPath();
+            iCtx.ellipse(xAtY + 20, seg - 8, 18, 5, -0.35 + Math.sin(sec + seg) * 0.08, 0, Math.PI * 2);
+            iCtx.fill();
+          }
+          iCtx.restore();
+        });
+
+        // 3. Soft Mossy Meadow Ground
+        iCtx.fillStyle = "#A9B4A1";
+        iCtx.beginPath();
+        iCtx.ellipse(320, 468, 390, 96, 0, 0, Math.PI * 2);
+        iCtx.fill();
+
+        iCtx.fillStyle = "#94A08C";
+        iCtx.beginPath();
+        iCtx.ellipse(320, 488, 340, 82, 0, 0, Math.PI * 2);
+        iCtx.fill();
+
+        // Tiny wildflowers on meadow
+        const meadowFlowers = [
+          [110, 418, "#E6B89C"],
+          [148, 434, "#D8A7A7"],
+          [495, 422, "#FAF6EE"],
+          [536, 436, "#E6B89C"]
+        ];
+        meadowFlowers.forEach(([fx, fy, fc]) => {
+          iCtx.fillStyle = fc;
+          iCtx.beginPath();
+          iCtx.arc(fx, fy, 5, 0, Math.PI * 2);
+          iCtx.fill();
+          iCtx.fillStyle = "#FAF6EE";
+          iCtx.beginPath();
+          iCtx.arc(fx, fy, 2, 0, Math.PI * 2);
+          iCtx.fill();
+        });
+
+        // 4. Cute Chubby Sunlit Panda Eating Bamboo!
+        const breath = Math.sin(sec * 2.4) * 2.5;
+        const chew = Math.abs(Math.sin(sec * 5.2));
+        const blink = Math.sin(sec * 1.4) > 0.96;
+
+        iCtx.save();
+        iCtx.translate(320, 320 + breath * 0.5);
+
+        // Ground shadow
+        iCtx.fillStyle = "rgba(43, 43, 43, 0.14)";
+        iCtx.beginPath();
+        iCtx.ellipse(0, 96, 98, 22, 0, 0, Math.PI * 2);
+        iCtx.fill();
+
+        // Body (round cream)
+        iCtx.fillStyle = "#FFFCF7";
+        iCtx.strokeStyle = "#2B2B2B";
+        iCtx.lineWidth = 4;
+        iCtx.beginPath();
+        iCtx.ellipse(0, 36, 80, 68, 0, 0, Math.PI * 2);
+        iCtx.fill();
+        iCtx.stroke();
+
+        // Shoulder dark saddle
+        iCtx.fillStyle = "#2B2B2B";
+        iCtx.beginPath();
+        iCtx.ellipse(0, -10, 74, 24, 0, 0, Math.PI);
+        iCtx.fill();
+
+        // Seated legs
+        iCtx.fillStyle = "#2B2B2B";
+        iCtx.beginPath();
+        iCtx.ellipse(-56, 78, 28, 20, -0.3, 0, Math.PI * 2);
+        iCtx.ellipse(56, 78, 28, 20, 0.3, 0, Math.PI * 2);
+        iCtx.fill();
+
+        // Pink paw pads on feet
+        iCtx.fillStyle = "#D8A7A7";
+        iCtx.beginPath();
+        iCtx.ellipse(-58, 80, 12, 8, -0.3, 0, Math.PI * 2);
+        iCtx.ellipse(58, 80, 12, 8, 0.3, 0, Math.PI * 2);
+        iCtx.fill();
+
+        // Head
+        iCtx.save();
+        iCtx.translate(0, -52 + chew * 1.6);
+
+        // Ears (tiny wiggle)
+        const earWiggle = Math.sin(sec * 3.1) * 2;
+        iCtx.fillStyle = "#2B2B2B";
+        iCtx.beginPath();
+        iCtx.arc(-50, -48 + earWiggle, 22, 0, Math.PI * 2);
+        iCtx.arc(50, -48 - earWiggle, 22, 0, Math.PI * 2);
+        iCtx.fill();
+        iCtx.fillStyle = "#D8A7A7";
+        iCtx.beginPath();
+        iCtx.arc(-49, -47 + earWiggle, 10, 0, Math.PI * 2);
+        iCtx.arc(49, -47 - earWiggle, 10, 0, Math.PI * 2);
+        iCtx.fill();
+
+        // Head shape
+        iCtx.fillStyle = "#FFFCF7";
+        iCtx.strokeStyle = "#2B2B2B";
+        iCtx.lineWidth = 4;
+        iCtx.beginPath();
+        iCtx.ellipse(0, 0, 68, 56, 0, 0, Math.PI * 2);
+        iCtx.fill();
+        iCtx.stroke();
+
+        // Eye patches
+        iCtx.fillStyle = "#2B2B2B";
+        iCtx.beginPath();
+        iCtx.ellipse(-24, -6, 17, 19, -0.22, 0, Math.PI * 2);
+        iCtx.fill();
+        iCtx.beginPath();
+        iCtx.ellipse(24, -6, 17, 19, 0.22, 0, Math.PI * 2);
+        iCtx.fill();
+
+        // Happy eyes or cute blink
+        if (blink) {
+          iCtx.strokeStyle = "#FAF6EE";
+          iCtx.lineWidth = 3;
+          iCtx.beginPath();
+          iCtx.arc(-23, -6, 6, 0.2, Math.PI - 0.2);
+          iCtx.stroke();
+          iCtx.beginPath();
+          iCtx.arc(23, -6, 6, 0.2, Math.PI - 0.2);
+          iCtx.stroke();
+        } else {
+          iCtx.fillStyle = "#FAF6EE";
+          iCtx.beginPath();
+          iCtx.arc(-22, -9, 5.5, 0, Math.PI * 2);
+          iCtx.arc(22, -9, 5.5, 0, Math.PI * 2);
+          iCtx.fill();
+          iCtx.fillStyle = "#E6B89C";
+          iCtx.beginPath();
+          iCtx.arc(-20, -11, 2, 0, Math.PI * 2);
+          iCtx.arc(24, -11, 2, 0, Math.PI * 2);
+          iCtx.fill();
+        }
+
+        // Rosy peach cheeks
+        iCtx.fillStyle = "rgba(230, 184, 156, 0.85)";
+        iCtx.beginPath();
+        iCtx.ellipse(-40, 14, 11, 6.5, 0, 0, Math.PI * 2);
+        iCtx.ellipse(40, 14, 11, 6.5, 0, 0, Math.PI * 2);
+        iCtx.fill();
+
+        // Nose & munching mouth
+        iCtx.fillStyle = "#2B2B2B";
+        iCtx.beginPath();
+        iCtx.ellipse(0, 11, 7.5, 5.5, 0, 0, Math.PI * 2);
+        iCtx.fill();
+
+        iCtx.fillStyle = "#D8A7A7";
+        iCtx.beginPath();
+        iCtx.ellipse(0, 22, 7, 3.2 + chew * 4.5, 0, 0, Math.PI * 2);
+        iCtx.fill();
+        iCtx.strokeStyle = "#2B2B2B";
+        iCtx.lineWidth = 2.5;
+        iCtx.beginPath();
+        iCtx.moveTo(-10, 20);
+        iCtx.quadraticCurveTo(0, 27 + chew * 3, 10, 20);
+        iCtx.stroke();
+
+        iCtx.restore(); // end head
+
+        // Bamboo shoot held in panda's paws
+        const bambooTilt = Math.sin(sec * 5.2) * 0.06;
+        iCtx.save();
+        iCtx.translate(16, 12);
+        iCtx.rotate(0.45 + bambooTilt);
+        iCtx.fillStyle = "#8C9F7D";
+        iCtx.strokeStyle = "#2B2B2B";
+        iCtx.lineWidth = 2.6;
+        iCtx.beginPath();
+        if (typeof iCtx.roundRect === "function") {
+          iCtx.roundRect(-6, -54, 13, 86, 5);
+        } else {
+          iCtx.rect(-6, -54, 13, 86);
+        }
+        iCtx.fill();
+        iCtx.stroke();
+        iCtx.strokeStyle = "#FAF6EE";
+        iCtx.lineWidth = 2;
+        iCtx.beginPath();
+        iCtx.moveTo(-5, -24);
+        iCtx.lineTo(6, -24);
+        iCtx.moveTo(-5, 4);
+        iCtx.lineTo(6, 4);
+        iCtx.stroke();
+        // Cute leaf tip
+        iCtx.fillStyle = "#9EA898";
+        iCtx.beginPath();
+        iCtx.ellipse(12, -46, 12, 4.5, -0.5, 0, Math.PI * 2);
+        iCtx.fill();
+        iCtx.restore();
+
+        // Arms holding bamboo
+        iCtx.fillStyle = "#2B2B2B";
+        iCtx.beginPath();
+        iCtx.ellipse(-28, 22, 18, 12, 0.5 + bambooTilt, 0, Math.PI * 2);
+        iCtx.ellipse(32, 18, 18, 12, -0.45 - bambooTilt, 0, Math.PI * 2);
+        iCtx.fill();
+
+        iCtx.restore(); // end panda
+
+        // 5. Drifting Golden Sunlit Pollen Particles
+        introPollen.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x > w + 10) p.x = -10;
+          if (p.y < -10) p.y = h + 10;
+
+          iCtx.fillStyle = `rgba(255, 248, 220, ${p.alpha})`;
+          iCtx.beginPath();
+          iCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          iCtx.fill();
+        });
+      }
+
+      function closeIntroOverlay() {
+        introState.open = false;
+        if (introState.rafId) {
+          cancelAnimationFrame(introState.rafId);
+          introState.rafId = null;
+        }
+        introOverlay.classList.add("is-hidden");
+      }
+
+      function openIntroOverlay() {
+        introState.open = true;
+        introState.paused = false;
+        introState.elapsed = 0;
+        introState.lastTimestamp = performance.now();
+        introPlayBtn.textContent = "⏸ Pause";
+        introPlayBtn.setAttribute("aria-label", "Pause intro animation");
+        introProgressFill.style.width = "0%";
+        introOverlay.classList.remove("is-hidden");
+        runIntroFrame(introState.lastTimestamp);
+      }
+
+      function runIntroFrame(now) {
+        if (!introState.open) return;
+        if (!introState.lastTimestamp) introState.lastTimestamp = now;
+        const dt = now - introState.lastTimestamp;
+        introState.lastTimestamp = now;
+
+        if (!introState.paused) {
+          introState.elapsed += dt;
+          const pct = Math.min(100, (introState.elapsed / INTRO_DURATION_MS) * 100);
+          introProgressFill.style.width = `${pct}%`;
+
+          drawIntroPandaScene(introState.elapsed);
+
+          if (introState.elapsed >= INTRO_DURATION_MS) {
+            closeIntroOverlay();
+            return;
+          }
+        }
+        introState.rafId = requestAnimationFrame(runIntroFrame);
+      }
+
+      introPlayBtn.addEventListener("click", () => {
+        introState.paused = !introState.paused;
+        introPlayBtn.textContent = introState.paused ? "▶ Play" : "⏸ Pause";
+        introPlayBtn.setAttribute("aria-label", introState.paused ? "Play intro animation" : "Pause intro animation");
+      });
+
+      introSkipBtn.addEventListener("click", closeIntroOverlay);
+      replayIntroBtn.addEventListener("click", openIntroOverlay);
+
+      // Start the sunlit panda intro smoothly on page load
+      drawIntroPandaScene(0);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        introState.paused = true;
+        introPlayBtn.textContent = "▶ Play";
+      } else {
+        introState.lastTimestamp = performance.now();
+        introState.rafId = requestAnimationFrame(runIntroFrame);
+      }
+
+      /* ---------------------------------------------------------
+         C. VINTAGE PANDA FALLBACK FOR POLAROIDS
+         --------------------------------------------------------- */
+      function buildPandaFallbackDataUri(label, index) {
+        const bgColors = ["#F4EFE6", "#EFE6D8", "#F8F2E8", "#EAE1D2"];
+        const bg = bgColors[index % bgColors.length];
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+            <rect width="300" height="400" fill="${bg}"/>
+            <circle cx="52" cy="60" r="24" fill="#E6B89C" opacity="0.4"/>
+            <circle cx="250" cy="330" r="34" fill="#9EA898" opacity="0.28"/>
+            <g transform="translate(150 185)">
+              <circle cx="-46" cy="-48" r="22" fill="#2B2B2B"/>
+              <circle cx="46" cy="-48" r="22" fill="#2B2B2B"/>
+              <circle cx="-45" cy="-46" r="10" fill="#D8A7A7"/>
+              <circle cx="45" cy="-46" r="10" fill="#D8A7A7"/>
+              <ellipse cx="0" cy="0" rx="64" ry="54" fill="#FFFCF7" stroke="#2B2B2B" stroke-width="4"/>
+              <ellipse cx="-24" cy="-6" rx="15" ry="18" transform="rotate(-14 -24 -6)" fill="#2B2B2B"/>
+              <ellipse cx="24" cy="-6" rx="15" ry="18" transform="rotate(14 24 -6)" fill="#2B2B2B"/>
+              <circle cx="-21" cy="-9" r="5" fill="#FAF6EE"/>
+              <circle cx="21" cy="-9" r="5" fill="#FAF6EE"/>
+              <ellipse cx="-38" cy="14" rx="10" ry="6" fill="#E6B89C"/>
+              <ellipse cx="38" cy="14" rx="10" ry="6" fill="#E6B89C"/>
+              <ellipse cx="0" cy="12" rx="8" ry="5.5" fill="#2B2B2B"/>
+              <path d="M-10 22 Q0 31 10 22" stroke="#2B2B2B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <polygon points="-16,-52 0,-88 16,-52" fill="#D8A7A7" stroke="#2B2B2B" stroke-width="3"/>
+              <circle cx="0" cy="-90" r="7" fill="#E6B89C" stroke="#2B2B2B" stroke-width="2.5"/>
+            </g>
+            <text x="150" y="305" text-anchor="middle" font-family="serif" font-weight="700" font-size="18" fill="#2B2B2B">${label}</text>
+            <text x="150" y="330" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#524C48">Drop photo${index + 1}.jpg here</text>
+          </svg>
+        `.trim();
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      /* ---------------------------------------------------------
+         D. INTERACTIVE CANVAS PARTICLES (PETALS, SPARKLES, PAWS)
+         --------------------------------------------------------- */
+      const particleCanvas = document.getElementById("particle-canvas");
+      const pCtx = particleCanvas.getContext("2d");
+      const particles = [];
+      const burstParticles = [];
+      const mouse = { x: -9999, y: -9999, active: false };
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        particleCanvas.width = window.innerWidth * dpr;
+        particleCanvas.height = window.innerHeight * dpr;
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createAmbientParticle() {
+        const types = ["petal", "sparkle", "paw"];
+        const colors = [
+          "rgba(216, 167, 167, 0.55)",
+          "rgba(158, 168, 152, 0.45)",
+          "rgba(230, 184, 156, 0.6)",
+          "rgba(43, 43, 43, 0.16)"
+        ];
+        return {
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.32,
+          vy: -0.2 - Math.random() * 0.4,
+          size: 5 + Math.random() * 6,
+          rotation: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.015,
+          type: types[Math.floor(Math.random() * types.length)],
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      }
+
+      function spawnBurst(x, y, count = 10, customColors = null) {
+        const types = ["petal", "sparkle", "paw"];
+        const palette = customColors || ["#D8A7A7", "#9EA898", "#E6B89C", "#2B2B2B"];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const speed = 1.5 + Math.random() * 3.2;
+          burstParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.7,
+            size: 5 + Math.random() * 6,
+            rotation: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.12,
+            life: 1,
+            decay: 0.016 + Math.random() * 0.014,
+            type: types[Math.floor(Math.random() * types.length)],
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      function drawShape(ctx, type, size, color, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+
+        if (type === "petal") {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, size * 0.85, size * 0.45, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (type === "sparkle") {
+          const r = size * 0.9;
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const a = (i * Math.PI) / 2;
+            ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+            ctx.lineTo(Math.cos(a + Math.PI / 4) * (r * 0.28), Math.sin(a + Math.PI / 4) * (r * 0.28));
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          const r = size * 0.55;
+          ctx.beginPath();
+          ctx.ellipse(0, r * 0.35, r * 0.72, r * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          [
+            [-r * 0.65, -r * 0.42],
+            [0, -r * 0.62],
+            [r * 0.65, -r * 0.42]
+          ].forEach(([tx, ty]) => {
+            ctx.beginPath();
+            ctx.arc(tx, ty, r * 0.26, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+        ctx.restore();
+      }
+
+      function animateParticles() {
+        pCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (const p of particles) {
+          if (mouse.active) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 110 && dist > 1) {
+              const force = (110 - dist) / 110;
+              p.x += (dx / dist) * force * 1.5;
+              p.y += (dy / dist) * force * 1.5;
+            }
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.vr;
+
+          if (p.y < -25) {
+            p.y = window.innerHeight + 25;
+            p.x = Math.random() * window.innerWidth;
+          }
+          if (p.x < -25) p.x = window.innerWidth + 25;
+          if (p.x > window.innerWidth + 25) p.x = -25;
+
+          pCtx.save();
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.rotation);
+          drawShape(pCtx, p.type, p.size, p.color, 1);
+          pCtx.restore();
+        }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const b = burstParticles[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.05;
+          b.rotation += b.vr;
+          b.life -= b.decay;
+
+          if (b.life <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          pCtx.save();
+          pCtx.translate(b.x, b.y);
+          pCtx.rotate(b.rotation);
+          drawShape(pCtx, b.type, b.size, b.color, b.life);
+          pCtx.restore();
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      if (!prefersReducedMotion) {
+        const count = window.innerWidth < 640 ? 20 : 34;
+        for (let i = 0; i < count; i++) particles.push(createAmbientParticle());
+        animateParticles();
+
+        let lastTrail = 0;
+        window.addEventListener("mousemove", (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+          mouse.active = true;
+          const now = performance.now();
+          if (now - lastTrail > 95) {
+            lastTrail = now;
+            spawnBurst(e.clientX, e.clientY, 1);
+          }
+        });
+
+        window.addEventListener("click", (e) => {
+          spawnBurst(e.clientX, e.clientY, 7);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         E. CONFETTI HELPERS (CDN + FALLBACK)
+         --------------------------------------------------------- */
+      function fireConfettiCelebration() {
+        if (typeof window.confetti === "function") {
+          window.confetti({
+            particleCount: 90,
+            spread: 85,
+            origin: { y: 0.58 },
+            colors: CONFETTI_COLORS
+          });
+          setTimeout(() => {
+            window.confetti({
+              particleCount: 50,
+              angle: 60,
+              spread: 60,
+              origin: { x: 0.08, y: 0.68 },
+              colors: CONFETTI_COLORS
+            });
+            window.confetti({
+              particleCount: 50,
+              angle: 120,
+              spread: 60,
+              origin: { x: 0.92, y: 0.68 },
+              colors: CONFETTI_COLORS
+            });
+          }, 220);
+        } else {
+          spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 42, CONFETTI_COLORS);
+        }
+      }
+
+      function fireFireworks() {
+        if (typeof window.confetti === "function") {
+          const end = Date.now() + 2100;
+          const interval = setInterval(() => {
+            if (Date.now() > end) {
+              clearInterval(interval);
+              return;
+            }
+            window.confetti({
+              particleCount: 34,
+              startVelocity: 32,
+              spread: 360,
+              ticks: 70,
+              origin: {
+                x: 0.2 + Math.random() * 0.6,
+                y: 0.2 + Math.random() * 0.35
+              },
+              colors: CONFETTI_COLORS
+            });
+          }, 300);
+        } else {
+          spawnBurst(window.innerWidth * 0.35, window.innerHeight * 0.35, 32, CONFETTI_COLORS);
+          spawnBurst(window.innerWidth * 0.65, window.innerHeight * 0.35, 32, CONFETTI_COLORS);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         F. WEB AUDIO API: BIRTHDAY MUSIC BOX MELODY + SFX
+         --------------------------------------------------------- */
+      const audioToggleBtn = document.getElementById("audio-toggle");
+      const audioToggleLabel = document.getElementById("audio-toggle-label");
+      const launchBtn = document.getElementById("launch-btn");
+      const launchBtnText = document.getElementById("launch-btn-text");
+
+      const synthAudio = {
+        ctx: null,
+        masterGain: null,
+        isPlaying: false,
+        isMuted: true,
+        timerId: null,
+        stepIndex: 0
+      };
+
+      const NOTE = {
+        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08,
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25,
+        D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+      };
+
+      const MELODY_SEQUENCE = [
+        [NOTE.C4, NOTE.F3, 0.75], [NOTE.C4, null, 0.25], [NOTE.D4, NOTE.F3, 1], [NOTE.C4, NOTE.C3, 1], [NOTE.F4, NOTE.F3, 1], [NOTE.E4, NOTE.C3, 2],
+        [NOTE.C4, NOTE.C3, 0.75], [NOTE.C4, null, 0.25], [NOTE.D4, NOTE.G3, 1], [NOTE.C4, NOTE.C3, 1], [NOTE.G4, NOTE.C3, 1], [NOTE.F4, NOTE.F3, 2],
+        [NOTE.C4, NOTE.F3, 0.75], [NOTE.C4, null, 0.25], [NOTE.C5, NOTE.F3, 1], [NOTE.A4, NOTE.A3, 1], [NOTE.F4, NOTE.D3, 1], [NOTE.E4, NOTE.G3, 1], [NOTE.D4, NOTE.Bb3, 1.5],
+        [NOTE.Bb4, NOTE.Bb3, 0.75], [NOTE.Bb4, null, 0.25], [NOTE.A4, NOTE.F3, 1], [NOTE.F4, NOTE.C3, 1], [NOTE.G4, NOTE.C3, 1], [NOTE.F4, NOTE.F3, 2],
+        [NOTE.A4, NOTE.F3, 0.5], [NOTE.C5, null, 0.5], [NOTE.D5, NOTE.Bb3, 0.5], [NOTE.C5, null, 0.5],
+        [NOTE.A4, NOTE.C3, 0.5], [NOTE.G4, null, 0.5], [NOTE.F4, NOTE.F3, 1.5]
+      ];
+
+      function ensureAudioContext() {
+        if (!synthAudio.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          synthAudio.ctx = new AudioCtx();
+          synthAudio.masterGain = synthAudio.ctx.createGain();
+          synthAudio.masterGain.gain.value = 0.28;
+          synthAudio.masterGain.connect(synthAudio.ctx.destination);
+        }
+        if (synthAudio.ctx.state === "suspended") {
+          synthAudio.ctx.resume();
+        }
+        return synthAudio.ctx;
+      }
+
+      function playBellTone(freq, durationSec, volume = 0.22, wave = "triangle") {
+        if (!synthAudio.ctx || !synthAudio.masterGain || synthAudio.isMuted) return;
+        const now = synthAudio.ctx.currentTime;
+
+        const osc = synthAudio.ctx.createOscillator();
+        const overtone = synthAudio.ctx.createOscillator();
+        const gain = synthAudio.ctx.createGain();
+
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = "sine";
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        const overtoneGain = synthAudio.ctx.createGain();
+        overtoneGain.gain.setValueAtTime(0.18, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(durationSec * 0.95, 0.14));
+
+        osc.connect(gain);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(gain);
+        gain.connect(synthAudio.masterGain);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + durationSec + 0.05);
+        overtone.stop(now + durationSec + 0.05);
+      }
+
+      function scheduleNextNote() {
+        if (!synthAudio.isPlaying || synthAudio.isMuted) return;
+        const beatSec = 0.41;
+        const [melodyFreq, bassFreq, beats] = MELODY_SEQUENCE[synthAudio.stepIndex];
+        const duration = beats * beatSec;
+
+        if (melodyFreq) playBellTone(melodyFreq, duration, 0.26, "triangle");
+        if (bassFreq) playBellTone(bassFreq, duration * 0.9, 0.14, "sine");
+
+        synthAudio.stepIndex = (synthAudio.stepIndex + 1) % MELODY_SEQUENCE.length;
+        synthAudio.timerId = setTimeout(scheduleNextNote, duration * 1000);
+      }
+
+      function updateAudioUI() {
+        const playing = synthAudio.isPlaying && !synthAudio.isMuted;
+        audioToggleBtn.classList.toggle("is-playing", playing);
+        audioToggleBtn.setAttribute("aria-pressed", String(playing));
+        audioToggleBtn.setAttribute("aria-label", playing ? "Mute birthday melody" : "Unmute birthday melody");
+        audioToggleLabel.textContent = playing ? "Music: On" : "Music: Off";
+      }
+
+      function startMelody() {
+        ensureAudioContext();
+        synthAudio.isMuted = false;
+        if (!synthAudio.isPlaying) {
+          synthAudio.isPlaying = true;
+          synthAudio.stepIndex = 0;
+          scheduleNextNote();
+        }
+        updateAudioUI();
+      }
+
+      function stopMelody() {
+        synthAudio.isMuted = true;
+        synthAudio.isPlaying = false;
+        if (synthAudio.timerId) {
+          clearTimeout(synthAudio.timerId);
+          synthAudio.timerId = null;
+        }
+        updateAudioUI();
+      }
+
+      function playTickSound() {
+        if (synthAudio.isMuted) return;
+        ensureAudioContext();
+        playBellTone(920, 0.04, 0.08, "sine");
+      }
+
+      function playMagicFanfare() {
+        if (synthAudio.isMuted) return;
+        ensureAudioContext();
+        [NOTE.C4, NOTE.E4, NOTE.G4, NOTE.C5, NOTE.E5].forEach((f, idx) => {
+          setTimeout(() => playBellTone(f, 0.55, 0.2, "triangle"), idx * 75);
+        });
+      }
+
+      audioToggleBtn.addEventListener("click", () => {
+        if (synthAudio.isMuted) {
+          startMelody();
+        } else {
+          stopMelody();
+        }
+      });
+
+      /* ---------------------------------------------------------
+         G. HERO LAUNCH CELEBRATION & PANDA BOOP
+         --------------------------------------------------------- */
+      launchBtn.addEventListener("click", () => {
+        fireConfettiCelebration();
+        startMelody();
+        launchBtnText.textContent = "Celebrate Again! ✨";
+      });
+
+      const heroPanda = document.getElementById("hero-panda");
+      function boopPanda() {
+        heroPanda.classList.remove("is-booped");
+        void heroPanda.offsetWidth;
+        heroPanda.classList.add("is-booped");
+        const rect = heroPanda.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+      }
+      heroPanda.addEventListener("click", boopPanda);
+      heroPanda.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          boopPanda();
+        }
+      });
+
+      /* ---------------------------------------------------------
+         H. RENDER & INTERACT: 3D MEMORY FLIP CARDS
+         --------------------------------------------------------- */
+      const flipGrid = document.getElementById("flip-grid");
+      const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      FLIP_CARDS_CONFIG.forEach((card) => {
+        const el = document.createElement("div");
+        el.className = "flip-card";
+        el.tabIndex = 0;
+        el.setAttribute("role", "button");
+        el.setAttribute("aria-pressed", "false");
+        el.setAttribute("aria-label", `${card.title} memory card. Activate to flip.`);
+
+        el.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-card-tag">${card.tag}</span>
+              <div class="flip-art">${card.svg}</div>
+              <h4>${card.title}</h4>
+              <span class="flip-hint">Hover or tap to flip ↺</span>
+            </div>
+            <div class="flip-face flip-back">
+              <h4>${card.backTitle}</h4>
+              <p>${card.message}</p>
+              <span class="flip-back-footer">${card.footer}</span>
+            </div>
+          </div>
+        `;
+
+        let pinned = false;
+        if (supportsHover) {
+          el.addEventListener("mouseenter", () => {
+            if (!pinned) el.classList.add("is-flipped");
+          });
+          el.addEventListener("mouseleave", () => {
+            if (!pinned) el.classList.remove("is-flipped");
+          });
+        }
+
+        const togglePin = () => {
+          pinned = !pinned;
+          el.classList.toggle("is-flipped", pinned);
+          el.setAttribute("aria-pressed", String(pinned));
+        };
+
+        el.addEventListener("click", togglePin);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            togglePin();
+          }
+        });
+
+        flipGrid.appendChild(el);
+      });
+
+      /* ---------------------------------------------------------
+         I. RENDER & INTERACT: POLAROID GALLERY + LIGHTBOX MODAL
+         --------------------------------------------------------- */
+      const polaroidGrid = document.getElementById("polaroid-grid");
+      const lightboxModal = document.getElementById("lightbox-modal");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxTag = document.getElementById("lightbox-tag");
+      const lightboxClose = document.getElementById("lightbox-close");
+      const lightboxPrev = document.getElementById("lightbox-prev");
+      const lightboxNext = document.getElementById("lightbox-next");
+      let activePhotoIndex = 0;
+
+      function openLightbox(index) {
+        activePhotoIndex = (index + PHOTOS_CONFIG.length) % PHOTOS_CONFIG.length;
+        const item = PHOTOS_CONFIG[activePhotoIndex];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.caption;
+        lightboxImg.onerror = () => {
+          lightboxImg.onerror = null;
+          lightboxImg.src = buildPandaFallbackDataUri(item.fallbackLabel, activePhotoIndex);
+        };
+        lightboxCaption.textContent = item.caption;
+        lightboxTag.textContent = item.tag;
+        lightboxModal.classList.add("is-open");
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove("is-open");
+      }
+
+      PHOTOS_CONFIG.forEach((photo, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "polaroid-card";
+        btn.setAttribute("aria-label", `View photo: ${photo.caption}`);
+
+        btn.innerHTML = `
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="polaroid-frame">
+            <img
+              src="${photo.src}"
+              alt="${photo.caption}"
+              style="object-position: ${photo.objectPos || "center center"};"
+              loading="lazy"
+            />
+            <span class="polaroid-zoom-pill">View Full 🔍</span>
+          </div>
+          <p class="polaroid-caption">${photo.caption}</p>
+          <div class="polaroid-meta">
+            <span>${photo.tag}</span>
+            <span>🌿</span>
+          </div>
+        `;
+
+        const img = btn.querySelector("img");
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = buildPandaFallbackDataUri(photo.fallbackLabel, idx);
+        };
+
+        btn.addEventListener("click", () => openLightbox(idx));
+        polaroidGrid.appendChild(btn);
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxPrev.addEventListener("click", () => openLightbox(activePhotoIndex - 1));
+      lightboxNext.addEventListener("click", () => openLightbox(activePhotoIndex + 1));
+      lightboxModal.addEventListener("click", (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      /* ---------------------------------------------------------
+         J. MINI-GAME 1: 20-CANDLE BIRTHDAY CAKE + MIC BLOWOUT
+         --------------------------------------------------------- */
+      const candleRowTop = document.getElementById("candle-row-top");
+      const candleRowBottomLeft = document.getElementById("candle-row-bottom-left");
+      const candleRowBottomRight = document.getElementById("candle-row-bottom-right");
+      const flameCounter = document.getElementById("flame-counter");
+      const micBlowBtn = document.getElementById("mic-blow-btn");
+      const micBtnText = document.getElementById("mic-btn-text");
+      const blowAllBtn = document.getElementById("blow-all-btn");
+      const relightBtn = document.getElementById("relight-btn");
+      const micMeterWrap = document.getElementById("mic-meter-wrap");
+      const micMeterFill = document.getElementById("mic-meter-fill");
+      const micHint = document.getElementById("mic-hint");
+      const wishModal = document.getElementById("wish-modal");
+      const wishForm = document.getElementById("wish-form");
+      const wishInput = document.getElementById("wish-input");
+      const wishSavedNote = document.getElementById("wish-saved-note");
+
+      const TOTAL_CANDLES = 20;
+      const candleButtons = [];
+      let wishAlreadyTriggered = false;
+
+      let micState = {
+        active: false,
+        stream: null,
+        audioCtx: null,
+        analyser: null,
+        rafId: null,
+        lastExtinguishTime: 0
+      };
+
+      function buildCandles() {
+        candleRowTop.innerHTML = "";
+        candleRowBottomLeft.innerHTML = "";
+        candleRowBottomRight.innerHTML = "";
+        candleButtons.length = 0;
+
+        for (let i = 0; i < TOTAL_CANDLES; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "candle-btn";
+          btn.setAttribute("aria-label", `Blow out candle ${i + 1}`);
+          btn.innerHTML = `
+            <span class="candle-flame-wrap" aria-hidden="true">
+              <span class="candle-flame"></span>
+              <span class="candle-smoke"></span>
+            </span>
+            <span class="candle-wick" aria-hidden="true"></span>
+            <span class="candle-body" aria-hidden="true"></span>
+          `;
+
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            extinguishCandle(btn);
+          });
+
+          if (i < 8) {
+            candleRowTop.appendChild(btn);
+          } else if (i < 14) {
+            candleRowBottomLeft.appendChild(btn);
+          } else {
+            candleRowBottomRight.appendChild(btn);
+          }
+          candleButtons.push(btn);
+        }
+        updateCandleCounter();
+      }
+
+      function getLitCandles() {
+        return candleButtons.filter((b) => !b.classList.contains("is-out"));
+      }
+
+      function updateCandleCounter() {
+        const lit = getLitCandles().length;
+        flameCounter.textContent = lit > 0
+          ? `🔥 ${lit} / ${TOTAL_CANDLES} Flames Lit`
+          : `✨ 0 / ${TOTAL_CANDLES} — Wish Unlocked!`;
+      }
+
+      function extinguishCandle(btn) {
+        if (!btn || btn.classList.contains("is-out")) return;
+        btn.classList.add("is-out", "just-blown");
+        updateCandleCounter();
+
+        if (getLitCandles().length === 0 && !wishAlreadyTriggered) {
+          wishAlreadyTriggered = true;
+          stopMicDetection();
+          setTimeout(() => {
+            fireFireworks();
+            playMagicFanfare();
+            wishModal.classList.add("is-open");
+          }, 320);
+        }
+      }
+
+      function blowOutAllSequentially() {
+        const lit = getLitCandles();
+        if (lit.length === 0) return;
+        lit.forEach((btn, idx) => {
+          setTimeout(() => extinguishCandle(btn), idx * 55);
+        });
+      }
+
+      function relightAllCandles() {
+        wishAlreadyTriggered = false;
+        wishSavedNote.textContent = "";
+        candleButtons.forEach((btn) => {
+          btn.classList.remove("is-out", "just-blown");
+        });
+        updateCandleCounter();
+        micHint.textContent = "All 20 candles relit! Tap flames or blow into your mic.";
+      }
+
+      function stopMicDetection() {
+        micState.active = false;
+        if (micState.rafId) {
+          cancelAnimationFrame(micState.rafId);
+          micState.rafId = null;
+        }
+        if (micState.stream) {
+          micState.stream.getTracks().forEach((track) => track.stop());
+          micState.stream = null;
+        }
+        if (micState.audioCtx) {
+          micState.audioCtx.close().catch(() => {});
+          micState.audioCtx = null;
+        }
+        micMeterWrap.classList.remove("is-active");
+        micMeterFill.style.width = "0%";
+        micBtnText.textContent = "Blow via Mic";
+      }
+
+      async function startMicDetection() {
+        if (micState.active) {
+          stopMicDetection();
+          micHint.textContent = "Mic paused. Tap flames or click Blow via Mic anytime!";
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          micHint.textContent = "Mic isn't supported in this browser—tap candles or use Blow Out All!";
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const source = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.65;
+          source.connect(analyser);
+
+          micState = {
+            active: true,
+            stream,
+            audioCtx: ctx,
+            analyser,
+            rafId: null,
+            lastExtinguishTime: 0
+          };
+
+          micMeterWrap.classList.add("is-active");
+          micBtnText.textContent = "Stop Mic";
+          micHint.textContent = "Listening! Blow steadily toward your mic to put out the candles 💨";
+
+          const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+          const monitorBlow = () => {
+            if (!micState.active) return;
+            analyser.getByteFrequencyData(dataArray);
+
+            let sum = 0;
+            const sampleLen = Math.min(48, dataArray.length);
+            for (let i = 0; i < sampleLen; i++) sum += dataArray[i];
+            const avg = sum / sampleLen;
+            micMeterFill.style.width = `${Math.min(100, Math.round((avg / 115) * 100))}%`;
+
+            const now = performance.now();
+            if (avg > 42 && now - micState.lastExtinguishTime > 125) {
+              micState.lastExtinguishTime = now;
+              const lit = getLitCandles();
+              if (lit.length > 0) {
+                const gustCount = avg > 78 ? 3 : avg > 58 ? 2 : 1;
+                for (let g = 0; g < gustCount && lit.length > 0; g++) {
+                  const pickIdx = Math.floor(Math.random() * lit.length);
+                  const chosen = lit.splice(pickIdx, 1)[0];
+                  extinguishCandle(chosen);
+                }
+              }
+            }
+
+            if (micState.active) {
+              micState.rafId = requestAnimationFrame(monitorBlow);
+            }
+          };
+
+          monitorBlow();
+        } catch (err) {
+          micHint.textContent = "Mic permission blocked or unavailable—tap candles or use Blow Out All!";
+          stopMicDetection();
+        }
+      }
+
+      buildCandles();
+      micBlowBtn.addEventListener("click", startMicDetection);
+      blowAllBtn.addEventListener("click", blowOutAllSequentially);
+      relightBtn.addEventListener("click", relightAllCandles);
+
+      wishForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = wishInput.value.trim();
+        fireConfettiCelebration();
+        wishSavedNote.textContent = text
+          ? `✨ "${text}" — tucked into your Chapter 20 scrapbook!`
+          : "✨ Your secret Chapter 20 wish has been sent to the stars!";
+        wishInput.value = "";
+      });
+
+      /* ---------------------------------------------------------
+         K. MINI-GAME 2: SPIN THE 20TH BIRTHDAY WHEEL
+         --------------------------------------------------------- */
+      const wheelRotor = document.getElementById("wheel-rotor");
+      const wheelRimLights = document.getElementById("wheel-rim-lights");
+      const wheelPointer = document.getElementById("wheel-pointer");
+      const spinBtn = document.getElementById("spin-btn");
+      const wheelCenterBtn = document.getElementById("wheel-center-btn");
+      const voucherModal = document.getElementById("voucher-modal");
+      const voucherEmoji = document.getElementById("voucher-emoji");
+      const voucherPrizeName = document.getElementById("voucher-prize-name");
+      const voucherPrizeDesc = document.getElementById("voucher-prize-desc");
+      const claimVoucherBtn = document.getElementById("claim-voucher-btn");
+      const vouchersTray = document.getElementById("vouchers-tray");
+
+      const SEGMENT_COUNT = WHEEL_PRIZES.length;
+      const SLICE_DEG = 360 / SEGMENT_COUNT;
+      let currentWheelAngle = 0;
+      let isSpinning = false;
+      const claimedVouchers = new Set();
+
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        const rad = ((angleDeg - 90) * Math.PI) / 180;
+        return {
+          x: cx + r * Math.cos(rad),
+          y: cy + r * Math.sin(rad)
+        };
+      }
+
+      function createWheelSlicePath(cx, cy, r, startAngle, endAngle) {
+        const start = polarToCartesian(cx, cy, r, endAngle);
+        const end = polarToCartesian(cx, cy, r, startAngle);
+        const largeArc = endAngle - startAngle <= 180 ? "0" : "1";
+        return [
+          `M ${cx} ${cy}`,
+          `L ${start.x} ${start.y}`,
+          `A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y}`,
+          "Z"
+        ].join(" ");
+      }
+
+      function renderWheelSVG() {
+        const svgNS = "http://www.w3.org/2000/svg";
+
+        for (let i = 0; i < 18; i++) {
+          const pos = polarToCartesian(250, 250, 239, i * 20);
+          const dot = document.createElementNS(svgNS, "circle");
+          dot.setAttribute("cx", pos.x.toFixed(2));
+          dot.setAttribute("cy", pos.y.toFixed(2));
+          dot.setAttribute("r", "4");
+          dot.setAttribute("fill", i % 2 === 0 ? "#D8A7A7" : "#E6B89C");
+          wheelRimLights.appendChild(dot);
+        }
+
+        WHEEL_PRIZES.forEach((prize, i) => {
+          const startAngle = i * SLICE_DEG;
+          const endAngle = startAngle + SLICE_DEG;
+          const midAngle = startAngle + SLICE_DEG / 2;
+
+          const path = document.createElementNS(svgNS, "path");
+          path.setAttribute("d", createWheelSlicePath(250, 250, 224, startAngle, endAngle));
+          path.setAttribute("fill", prize.bg);
+          path.setAttribute("stroke", "#2B2B2B");
+          path.setAttribute("stroke-width", "2.2");
+          wheelRotor.appendChild(path);
+
+          const textGroup = document.createElementNS(svgNS, "g");
+          textGroup.setAttribute("transform", `rotate(${midAngle} 250 250)`);
+
+          const emojiText = document.createElementNS(svgNS, "text");
+          emojiText.setAttribute("x", "250");
+          emojiText.setAttribute("y", "82");
+          emojiText.setAttribute("text-anchor", "middle");
+          emojiText.setAttribute("font-size", "24");
+          emojiText.textContent = prize.emoji;
+          textGroup.appendChild(emojiText);
+
+          prize.shortLines.forEach((line, lineIdx) => {
+            const labelEl = document.createElementNS(svgNS, "text");
+            labelEl.setAttribute("x", "250");
+            labelEl.setAttribute("y", String(112 + lineIdx * 22));
+            labelEl.setAttribute("text-anchor", "middle");
+            labelEl.setAttribute("font-family", "Caveat, cursive");
+            labelEl.setAttribute("font-weight", "700");
+            labelEl.setAttribute("font-size", "21");
+            labelEl.setAttribute("fill", prize.text);
+            labelEl.textContent = line;
+            textGroup.appendChild(labelEl);
+          });
+
+          wheelRotor.appendChild(textGroup);
+        });
+      }
+
+      function getWinningIndexAtAngle(angleDeg) {
+        const normalized = ((360 - (angleDeg % 360)) + 360) % 360;
+        return Math.floor(normalized / SLICE_DEG) % SEGMENT_COUNT;
+      }
+
+      function spinWheel() {
+        if (isSpinning) return;
+        isSpinning = true;
+        spinBtn.disabled = true;
+
+        const targetIndex = Math.floor(Math.random() * SEGMENT_COUNT);
+        const targetSliceCenter = targetIndex * SLICE_DEG + SLICE_DEG / 2;
+        const safeJitter = (Math.random() - 0.5) * (SLICE_DEG * 0.56);
+        const desiredMod = (360 - (targetSliceCenter + safeJitter) + 360) % 360;
+
+        const currentMod = currentWheelAngle % 360;
+        const deltaToTarget = (desiredMod - currentMod + 360) % 360;
+        const extraSpins = (5 + Math.floor(Math.random() * 2)) * 360;
+
+        const startAngle = currentWheelAngle;
+        const finalAngle = startAngle + extraSpins + deltaToTarget;
+        const duration = 4300;
+        const startTime = performance.now();
+        let lastSliceTick = Math.floor(startAngle / SLICE_DEG);
+
+        function animateSpin(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 4.2);
+          const angle = startAngle + (finalAngle - startAngle) * eased;
+
+          wheelRotor.style.transform = `rotate(${angle}deg)`;
+
+          const currentSliceBoundary = Math.floor(angle / SLICE_DEG);
+          if (currentSliceBoundary !== lastSliceTick) {
+            lastSliceTick = currentSliceBoundary;
+            wheelPointer.classList.add("tick");
+            setTimeout(() => wheelPointer.classList.remove("tick"), 70);
+            playTickSound();
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(animateSpin);
+          } else {
+            currentWheelAngle = finalAngle;
+            isSpinning = false;
+            spinBtn.disabled = false;
+
+            const winningIdx = getWinningIndexAtAngle(currentWheelAngle);
+            const prize = WHEEL_PRIZES[winningIdx];
+
+            fireConfettiCelebration();
+            playMagicFanfare();
+            showVoucherModal(prize);
+          }
+        }
+
+        requestAnimationFrame(animateSpin);
+      }
+
+      function showVoucherModal(prize) {
+        voucherEmoji.textContent = prize.emoji;
+        voucherPrizeName.textContent = prize.label;
+        voucherPrizeDesc.textContent = prize.desc;
+        voucherModal.classList.add("is-open");
+
+        if (!claimedVouchers.has(prize.label)) {
+          claimedVouchers.add(prize.label);
+          const chip = document.createElement("span");
+          chip.className = "voucher-chip";
+          chip.textContent = `${prize.emoji} ${prize.label}`;
+          vouchersTray.appendChild(chip);
+        }
+      }
+
+      renderWheelSVG();
+      spinBtn.addEventListener("click", spinWheel);
+      wheelCenterBtn.addEventListener("click", spinWheel);
+      claimVoucherBtn.addEventListener("click", () => {
+        voucherModal.classList.remove("is-open");
+      });
+
+      /* ---------------------------------------------------------
+         L. GLOBAL MODAL CLOSERS & SCROLL REVEAL OBSERVER
+         --------------------------------------------------------- */
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-close-modal");
+          document.getElementById(targetId)?.classList.remove("is-open");
+        });
+      });
+
+      [wishModal, voucherModal].forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("is-open");
+        });
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeLightbox();
+          wishModal.classList.remove("is-open");
+          voucherModal.classList.remove("is-open");
+          if (introState.open) closeIntroOverlay();
+        } else if (lightboxModal.classList.contains("is-open")) {
+          if (e.key === "ArrowLeft") openLightbox(activePhotoIndex - 1);
+          if (e.key === "ArrowRight") openLightbox(activePhotoIndex + 1);
+        }
+      });
+
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
